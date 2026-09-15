@@ -1255,6 +1255,9 @@ public class CommonDo2RestMapperV10Impl implements CommonDo2RestMapperV10 {
         // Measure Dimension Type
         if (DsdComponentType.MEASURE.equals(dimensionType)) {
             Concept conceptDetail = srmRestExternalFacade.retrieveConceptByUrn(source.getUrn());
+            if (conceptDetail.getVisualizerHtmlLink() != null) {
+                target.setVisualizerHtmlLink(conceptDetail.getVisualizerHtmlLink());
+            }
             if (conceptDetail.getQuantity() != null) {
                 target.setMeasureQuantity(toQuantity(conceptDetail.getQuantity(), selectedLanguages));
             }
