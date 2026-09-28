@@ -18,7 +18,7 @@ import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.RangeItem;
 import org.siemac.metamac.statistical.resources.web.shared.dtos.RangeDto;
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
-import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiTextItem;
 
 import com.smartgwt.client.types.Alignment;
@@ -36,15 +36,15 @@ public class ConstraintNonEnumeratedValuesSelectionEditionForm extends GroupDyna
     public ConstraintNonEnumeratedValuesSelectionEditionForm(String groupTitle) {
         super(groupTitle);
 
-        CustomSelectItem inclusionTypeField = new CustomSelectItem(DimensionConstraintsDS.INCLUSION_TYPE, getConstants().datasetConstraintInclusionType());
+        I18nSelectItem inclusionTypeField = new I18nSelectItem(DimensionConstraintsDS.INCLUSION_TYPE, getConstants().datasetConstraintInclusionType(), DatasetConstraintInclusionTypeEnum.values(),
+                CommonUtils.CONSTRAINT_INCLUSION_TYPE_ENUM_PREFIX);
         inclusionTypeField.setRequired(true);
-        inclusionTypeField.setValueMap(CommonUtils.getConstraintInclusionTypeHashMap());
         inclusionTypeField.setAlign(Alignment.LEFT);
         inclusionTypeField.setWidth(100);
 
-        CustomSelectItem keyPartTypeField = new CustomSelectItem(DimensionConstraintsDS.KEY_PART_TYPE, getConstants().datasetConstraintKeyPartType());
+        I18nSelectItem keyPartTypeField = new I18nSelectItem(DimensionConstraintsDS.KEY_PART_TYPE, getConstants().datasetConstraintKeyPartType(), KeyPartTypeEnum.values(),
+                CommonUtils.KEY_PART_TYPE_ENUM_PREFIX);
         keyPartTypeField.setRequired(true);
-        keyPartTypeField.setValueMap(CommonUtils.getConstraintKeyPartTypeHashMap());
         keyPartTypeField.setAlign(Alignment.LEFT);
         keyPartTypeField.setWidth(150);
         keyPartTypeField.addChangedHandler(new ChangedHandler() {

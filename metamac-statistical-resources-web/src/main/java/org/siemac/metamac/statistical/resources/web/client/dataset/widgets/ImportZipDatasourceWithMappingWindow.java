@@ -8,7 +8,7 @@ import static org.siemac.metamac.statistical.resources.web.client.widgets.forms.
 import static org.siemac.metamac.statistical.resources.web.shared.utils.StatisticalResourcesSharedTokens.UPLOAD_RESOURCE_TYPE;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Arrays;
 import java.util.List;
 
 import org.siemac.edatos.core.common.constants.shared.SDMXCommonRegExpV2_1;
@@ -44,6 +44,7 @@ import org.siemac.metamac.web.common.client.widgets.UploadResourceWithPreviewWin
 import org.siemac.metamac.web.common.client.widgets.WarningLabel;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.external.SearchExternalItemSimpleItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.external.SearchSrmListItemWithSchemeFilterItem;
@@ -252,8 +253,8 @@ public abstract class ImportZipDatasourceWithMappingWindow extends UploadResourc
     }
 
     private CustomSelectItem addFieldNextVersion() {
-        final CustomSelectItem nextVersion = new CustomSelectItem(VersionableResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion());
-        nextVersion.setValueMap(CommonUtils.getStatisticalResourceNextVersionHashMap());
+        final I18nSelectItem nextVersion = new I18nSelectItem(VersionableResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion(), NextVersionTypeEnum.values(),
+                CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX);
         nextVersion.setRequired(true);
         nextVersion.addChangeHandler(new com.smartgwt.client.widgets.form.fields.events.ChangeHandler() {
 
@@ -310,10 +311,11 @@ public abstract class ImportZipDatasourceWithMappingWindow extends UploadResourc
     }
 
     private CustomSelectItem addFieldProcStatus() {
-        final CustomSelectItem procStatus = new CustomSelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus());
-        LinkedHashMap<String, String> mapaProcStatus = CommonUtils.getProcStatusHashMap();
-        mapaProcStatus.remove(ProcStatusEnum.VALIDATION_REJECTED.getName());
-        procStatus.setValueMap(mapaProcStatus);
+        List<ProcStatusEnum> allowedProcStatusList = new ArrayList<ProcStatusEnum>(Arrays.asList(ProcStatusEnum.values()));
+        allowedProcStatusList.remove(ProcStatusEnum.VALIDATION_REJECTED);
+        ProcStatusEnum[] allowedProcStatus = allowedProcStatusList.toArray(new ProcStatusEnum[allowedProcStatusList.size()]);
+        final I18nSelectItem procStatus = new I18nSelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus(), allowedProcStatus,
+                CommonUtils.PROC_STATUS_ENUM_PREFIX);
         procStatus.setRequired(true);
         procStatus.setTitleColSpan(2);
         procStatus.setWidth(formWidthFields);

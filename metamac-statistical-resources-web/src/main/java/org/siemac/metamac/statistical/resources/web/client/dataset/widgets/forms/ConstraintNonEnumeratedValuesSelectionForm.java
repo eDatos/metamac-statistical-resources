@@ -1,7 +1,6 @@
 package org.siemac.metamac.statistical.resources.web.client.dataset.widgets.forms;
 
 import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getConstants;
-import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getCoreMessages;
 
 import java.util.List;
 
@@ -13,6 +12,7 @@ import org.siemac.metamac.statistical.resources.core.dto.constraint.RegionValueD
 import org.siemac.metamac.statistical.resources.core.dto.datasets.DsdDimensionDto;
 import org.siemac.metamac.statistical.resources.core.enume.constraint.domain.KeyPartTypeEnum;
 import org.siemac.metamac.statistical.resources.web.client.dataset.model.ds.DimensionConstraintsDS;
+import org.siemac.metamac.statistical.resources.web.client.enums.DatasetConstraintInclusionTypeEnum;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.RangeItem;
 import org.siemac.metamac.statistical.resources.web.shared.dtos.RangeDto;
@@ -51,8 +51,8 @@ public class ConstraintNonEnumeratedValuesSelectionForm extends GroupDynamicForm
         if (keyValueDto != null) {
             KeyPartTypeEnum keyPartType = CommonUtils.getKeyPartTypeOfKeyValue(keyValueDto);
             setValue(DimensionConstraintsDS.INCLUSION_TYPE,
-                    BooleanUtils.isTrue(keyValueDto.getIncluded()) ? getCoreMessages().datasetConstraintInclusionTypeEnumINCLUSION() : getCoreMessages().datasetConstraintInclusionTypeEnumEXCLUSION());
-            setValue(DimensionConstraintsDS.KEY_PART_TYPE, keyPartType == null ? StringUtils.EMPTY : getCoreMessages().getString(getCoreMessages().keyPartTypeEnum() + keyPartType.name()));
+                    CommonUtils.getConstraintInclusionTypeName(BooleanUtils.isTrue(keyValueDto.getIncluded()) ? DatasetConstraintInclusionTypeEnum.INCLUSION : DatasetConstraintInclusionTypeEnum.EXCLUSION));
+            setValue(DimensionConstraintsDS.KEY_PART_TYPE, keyPartType == null ? StringUtils.EMPTY : CommonUtils.getConstraintKeyPartTypeName(keyPartType));
             if (KeyPartTypeEnum.NORMAL.equals(keyPartType)) {
                 List<String> values = CommonUtils.getValuesOfKeyValue(keyValueDto);
                 setValue(DimensionConstraintsDS.VALUES, CommonWebUtils.getStringListToString(values));

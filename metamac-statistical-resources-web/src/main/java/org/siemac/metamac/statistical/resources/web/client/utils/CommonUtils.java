@@ -14,6 +14,7 @@ import org.siemac.metamac.core.common.dto.ExternalItemDto;
 import org.siemac.metamac.core.common.enume.domain.VersionTypeEnum;
 import org.siemac.metamac.core.common.util.shared.StringUtils;
 import org.siemac.metamac.core.common.util.shared.UrnUtils;
+import org.siemac.metamac.statistical.resources.core.constants.StatisticalResourcesConstants;
 import org.siemac.metamac.statistical.resources.core.dto.LifeCycleStatisticalResourceBaseDto;
 import org.siemac.metamac.statistical.resources.core.dto.LifeCycleStatisticalResourceDto;
 import org.siemac.metamac.statistical.resources.core.dto.VersionRationaleTypeDto;
@@ -28,12 +29,10 @@ import org.siemac.metamac.statistical.resources.core.dto.datasets.TemporalCodeDt
 import org.siemac.metamac.statistical.resources.core.dto.query.PurposeDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionBaseDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionDto;
-import org.siemac.metamac.statistical.resources.core.constants.StatisticalResourcesConstants;
 import org.siemac.metamac.statistical.resources.core.enume.constraint.domain.KeyPartTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.AttributeRelationshipTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.AttributeRepresentationTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.DataSourceTypeEnum;
-import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.DecimalSeparatorTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.NextVersionTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.StatisticalResourceTypeEnum;
@@ -52,6 +51,7 @@ import org.siemac.metamac.web.common.client.events.ShowMessageEvent;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
 import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.utils.CommonWebUtils;
+import org.siemac.metamac.web.common.client.utils.I18nMessages;
 import org.siemac.metamac.web.common.client.utils.InternationalStringUtils;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDatePickerItem.DateFormatTypeEnum;
 import org.siemac.metamac.web.common.shared.exception.MetamacWebException;
@@ -61,6 +61,20 @@ import com.google.gwt.http.client.URL;
 import com.smartgwt.client.widgets.form.fields.FormItemIcon;
 
 public class CommonUtils {
+
+    public static final String                          PROC_STATUS_ENUM_PREFIX                    = "statisticalResourceProcStatusEnum";
+    public static final String                          STREAM_MSG_STATUS_ENUM_PREFIX              = "statisticalResourceStreamMsgStatus";
+    public static final String                          QUERY_TYPE_ENUM_PREFIX                     = "queryTypeEnum";
+    public static final String                          QUERY_STATUS_ENUM_PREFIX                   = "queryStatusEnum";
+    public static final String                          STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX      = "statisticalResourceTypeEnum";
+    public static final String                          VERSION_RATIONALE_TYPE_ENUM_PREFIX         = "statisticalResourceVersionRationaleTypeEnum";
+    public static final String                          VERSION_TYPE_ENUM_PREFIX                   = "versionTypeEnum";
+    public static final String                          CONSTRAINT_INCLUSION_TYPE_ENUM_PREFIX      = "datasetConstraintInclusionTypeEnum";
+    public static final String                          KEY_PART_TYPE_ENUM_PREFIX                  = "keyPartTypeEnum";
+    public static final String                          NEXT_VERSION_TYPE_ENUM_PREFIX              = "statisticalResourceNextVersionEnum";
+    public static final String                          DATA_SOURCE_TYPE_ENUM_PREFIX               = "dataSourceTypeEnum";
+    public static final String                          DECIMAL_SEPARATOR_TYPE_ENUM_PREFIX         = "decimalSeparatorTypeEnum";
+    public static final String                          DATE_FORMAT_TYPE_ENUM_PREFIX               = "dateFormatTypeEnum";
 
     private static String                               metamacPortalBaseUrl;
     private static Integer                              maxNumberOfUpdatedDatasetInGroup;
@@ -172,16 +186,7 @@ public class CommonUtils {
     }
 
     public static String getProcStatusName(ProcStatusEnum procStatusEnum) {
-        return procStatusEnum != null ? getCoreMessages().getString(getCoreMessages().statisticalResourceProcStatusEnum() + procStatusEnum.getName()) : null;
-    }
-
-    public static LinkedHashMap<String, String> getProcStatusHashMap() {
-        LinkedHashMap<String, String> valueMap = new LinkedHashMap<String, String>();
-        valueMap.put(StringUtils.EMPTY, StringUtils.EMPTY);
-        for (ProcStatusEnum procStatusEnum : ProcStatusEnum.values()) {
-            valueMap.put(procStatusEnum.name(), getProcStatusName(procStatusEnum));
-        }
-        return valueMap;
+        return procStatusEnum != null ? I18nMessages.get(PROC_STATUS_ENUM_PREFIX + procStatusEnum.getName(), procStatusEnum.getName()) : null;
     }
 
     public static ProcStatusEnum getProcStatusEnum(String procStatusName) {
@@ -208,7 +213,7 @@ public class CommonUtils {
     public static String getPublicationsStreamStatusName(StreamMessageStatusEnum streamMessageStatusEnum) {
         String name = null;
         if (streamMessageStatusEnum != null) {
-            name = getCoreMessages().getString(getCoreMessages().statisticalResourceStreamMsgStatus() + streamMessageStatusEnum.getName());
+            name = I18nMessages.get(STREAM_MSG_STATUS_ENUM_PREFIX + streamMessageStatusEnum.getName(), streamMessageStatusEnum.getName());
         }
         return name;
     }
@@ -221,15 +226,6 @@ public class CommonUtils {
             }
         }
         return null;
-    }
-
-    public static LinkedHashMap<String, String> getPublicationStreamStatusHashMap() {
-        LinkedHashMap<String, String> valueMap = new LinkedHashMap<String, String>();
-        valueMap.put(StringUtils.EMPTY, StringUtils.EMPTY);
-        for (StreamMessageStatusEnum streamMessageStatusEnum : StreamMessageStatusEnum.values()) {
-            valueMap.put(streamMessageStatusEnum.name(), getPublicationsStreamStatusName(streamMessageStatusEnum));
-        }
-        return valueMap;
     }
 
     public static FormItemIcon getPublicationStreamStatusIcon(StreamMessageStatusEnum status) {
@@ -286,31 +282,13 @@ public class CommonUtils {
         return null;
     }
 
-    public static LinkedHashMap<String, String> getQueryTypeHashMap() {
-        LinkedHashMap<String, String> queryTypeHashMap = new LinkedHashMap<String, String>();
-        queryTypeHashMap.put(StringUtils.EMPTY, StringUtils.EMPTY);
-        for (QueryTypeEnum queryTypeEnum : QueryTypeEnum.values()) {
-            queryTypeHashMap.put(queryTypeEnum.name(), getQueryTypeName(queryTypeEnum));
-        }
-        return queryTypeHashMap;
-    }
-
     private static String getQueryTypeName(QueryTypeEnum queryType) {
-        return queryType != null ? getCoreMessages().getString(getCoreMessages().queryTypeEnum() + queryType.getName()) : null;
+        return queryType != null ? I18nMessages.get(QUERY_TYPE_ENUM_PREFIX + queryType.getName(), queryType.getName()) : null;
     }
 
     // -----------------------------------------------------------------------------------------
     // QUERY STATUS
     // -----------------------------------------------------------------------------------------
-
-    public static LinkedHashMap<String, String> getQueryStatusHashMap() {
-        LinkedHashMap<String, String> hashMap = new LinkedHashMap<String, String>();
-        hashMap.put(StringUtils.EMPTY, StringUtils.EMPTY);
-        for (QueryStatusEnum queryStatusEnum : QueryStatusEnum.values()) {
-            hashMap.put(queryStatusEnum.name(), getQueryStatusName(queryStatusEnum));
-        }
-        return hashMap;
-    }
 
     public static QueryStatusEnum getQueryStatusEnum(String value) {
         if (!StringUtils.isBlank(value)) {
@@ -331,7 +309,7 @@ public class CommonUtils {
     }
 
     public static String getQueryStatusName(QueryStatusEnum queryStatusEnum) {
-        return queryStatusEnum != null ? getCoreMessages().getString(getCoreMessages().queryStatusEnum() + queryStatusEnum.name()) : null;
+        return queryStatusEnum != null ? I18nMessages.get(QUERY_STATUS_ENUM_PREFIX + queryStatusEnum.name(), queryStatusEnum.name()) : null;
     }
 
     // -----------------------------------------------------------------------------------------
@@ -348,25 +326,18 @@ public class CommonUtils {
         return statisticalResourceTypeHashMap;
     }
 
-    public static LinkedHashMap<String, String> getStatisticalResourceTypeThatCanBeAddIntoACubeInMultidatasetHashMap() {
-        LinkedHashMap<String, String> statisticalResourceTypeHashMap = new LinkedHashMap<String, String>();
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.DATASET.name(), getCoreMessages().statisticalResourceTypeEnumDATASET());
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.QUERY.name(), getCoreMessages().statisticalResourceTypeEnumQUERY());
-        return statisticalResourceTypeHashMap;
-    }
-
     public static LinkedHashMap<String, String> getStatisticalResourceTypeThatCanBeAddIntoACubeInPublicationHashMap() {
         LinkedHashMap<String, String> statisticalResourceTypeHashMap = new LinkedHashMap<String, String>();
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.DATASET.name(), getCoreMessages().statisticalResourceTypeEnumDATASET());
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.QUERY.name(), getCoreMessages().statisticalResourceTypeEnumQUERY());
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.MULTIDATASET.name(), getCoreMessages().statisticalResourceTypeEnumMULTIDATASET());
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.COLLECTION.name(), getCoreMessages().statisticalResourceTypeEnumCOLLECTION());
-        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.URL.name(), getCoreMessages().statisticalResourceTypeEnumURL());
+        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.DATASET.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.DATASET));
+        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.QUERY.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.QUERY));
+        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.MULTIDATASET.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.MULTIDATASET));
+        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.COLLECTION.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.COLLECTION));
+        statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.URL.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.URL));
         return statisticalResourceTypeHashMap;
     }
 
     public static String getStatisticalResourceTypeName(StatisticalResourceTypeEnum statisticalResourceTypeEnum) {
-        return statisticalResourceTypeEnum != null ? getCoreMessages().getString(getCoreMessages().statisticalResourceTypeEnum() + statisticalResourceTypeEnum.name()) : null;
+        return statisticalResourceTypeEnum != null ? I18nMessages.get(STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX + statisticalResourceTypeEnum.name(), statisticalResourceTypeEnum.name()) : null;
     }
 
     // -----------------------------------------------------------------------------------------
@@ -383,7 +354,7 @@ public class CommonUtils {
     }
 
     public static String getVersionRationaleTypeName(VersionRationaleTypeEnum versionRationaleType) {
-        return versionRationaleType != null ? getCoreMessages().getString(getCoreMessages().statisticalResourceVersionRationaleTypeEnum() + versionRationaleType.name()) : null;
+        return versionRationaleType != null ? I18nMessages.get(VERSION_RATIONALE_TYPE_ENUM_PREFIX + versionRationaleType.name(), versionRationaleType.name()) : null;
     }
 
     public static String getStatisticalResourceVersionRationaleTypeNames(List<VersionRationaleTypeDto> versionRationaleTypeDtos) {
@@ -419,33 +390,16 @@ public class CommonUtils {
     // VERSION TYPE
     // -----------------------------------------------------------------------------------------
 
-    public static LinkedHashMap<String, String> getVersionTypeHashMap() {
-        LinkedHashMap<String, String> versionTypeHashMap = new LinkedHashMap<String, String>();
-        versionTypeHashMap.put(new String(), new String());
-        for (VersionTypeEnum v : VersionTypeEnum.values()) {
-            versionTypeHashMap.put(v.toString(), getVersionTypeName(v));
-        }
-        return versionTypeHashMap;
-    }
-
     public static String getVersionTypeName(VersionTypeEnum versionTypeEnum) {
-        return versionTypeEnum != null ? getCoreMessages().getString(getCoreMessages().versionTypeEnum() + versionTypeEnum.name()) : null;
+        return versionTypeEnum != null ? I18nMessages.get(VERSION_TYPE_ENUM_PREFIX + versionTypeEnum.name(), versionTypeEnum.name()) : null;
     }
 
     // -----------------------------------------------------------------------------------------
     // DATASET CONSTRAINT INCLUSION TYPE
     // -----------------------------------------------------------------------------------------
 
-    public static LinkedHashMap<String, String> getConstraintInclusionTypeHashMap() {
-        LinkedHashMap<String, String> typeHashMap = new LinkedHashMap<String, String>();
-        for (DatasetConstraintInclusionTypeEnum type : DatasetConstraintInclusionTypeEnum.values()) {
-            typeHashMap.put(type.toString(), getConstraintInclusionTypeName(type));
-        }
-        return typeHashMap;
-    }
-
     public static String getConstraintInclusionTypeName(DatasetConstraintInclusionTypeEnum typeEnum) {
-        return typeEnum != null ? getCoreMessages().getString(getCoreMessages().datasetConstraintInclusionTypeEnum() + typeEnum.name()) : null;
+        return typeEnum != null ? I18nMessages.get(CONSTRAINT_INCLUSION_TYPE_ENUM_PREFIX + typeEnum.name(), typeEnum.name()) : null;
     }
 
     public static DatasetConstraintInclusionTypeEnum getDatasetConstraintInclusionTypeEnum(String value) {
@@ -462,16 +416,8 @@ public class CommonUtils {
     // DATASET CONSTRAINT KEY PART TYPE
     // -----------------------------------------------------------------------------------------
 
-    public static LinkedHashMap<String, String> getConstraintKeyPartTypeHashMap() {
-        LinkedHashMap<String, String> typeHashMap = new LinkedHashMap<String, String>();
-        for (KeyPartTypeEnum type : KeyPartTypeEnum.values()) {
-            typeHashMap.put(type.toString(), getConstraintKeyPartTypeName(type));
-        }
-        return typeHashMap;
-    }
-
     public static String getConstraintKeyPartTypeName(KeyPartTypeEnum typeEnum) {
-        return typeEnum != null ? getCoreMessages().getString(getCoreMessages().keyPartTypeEnum() + typeEnum.name()) : null;
+        return typeEnum != null ? I18nMessages.get(KEY_PART_TYPE_ENUM_PREFIX + typeEnum.name(), typeEnum.name()) : null;
     }
 
     public static KeyPartTypeEnum getDatasetConstraintKeyPartTypeEnum(String value) {
@@ -488,17 +434,9 @@ public class CommonUtils {
     // STATISTICAL RESOURCE NEXT VERSION
     // -----------------------------------------------------------------------------------------
 
-    public static LinkedHashMap<String, String> getStatisticalResourceNextVersionHashMap() {
-        LinkedHashMap<String, String> statisticalResourceNextVersionHashMap = new LinkedHashMap<String, String>();
-        statisticalResourceNextVersionHashMap.put(new String(), new String());
-        for (NextVersionTypeEnum s : NextVersionTypeEnum.values()) {
-            statisticalResourceNextVersionHashMap.put(s.name(), getStatisticalResourceNextVersionName(s));
-        }
-        return statisticalResourceNextVersionHashMap;
-    }
-
     public static String getStatisticalResourceNextVersionName(NextVersionTypeEnum statisticalResourceNextVersionEnum) {
-        return statisticalResourceNextVersionEnum != null ? getCoreMessages().getString(getCoreMessages().statisticalResourceNextVersionEnum() + statisticalResourceNextVersionEnum.name()) : null;
+        return statisticalResourceNextVersionEnum != null
+                ? I18nMessages.get(NEXT_VERSION_TYPE_ENUM_PREFIX + statisticalResourceNextVersionEnum.name(), statisticalResourceNextVersionEnum.name()) : null;
     }
 
     public static NextVersionTypeEnum getNextVersionTypeEnum(String nextVersionTypeName) {
@@ -765,25 +703,13 @@ public class CommonUtils {
     }
 
     private static String getDataSourceName(DataSourceTypeEnum dataSourceTypeEnum) {
-        return dataSourceTypeEnum != null ? getCoreMessages().getString(getCoreMessages().dataSourceTypeEnum() + dataSourceTypeEnum.getName()) : null;
-    }
-
-    public static LinkedHashMap<String, String> getDecimalSeparatorTypeHashMap() {
-        LinkedHashMap<String, String> result = new LinkedHashMap<String, String>();
-        for (DecimalSeparatorTypeEnum value : DecimalSeparatorTypeEnum.values()) {
-            result.put(value.name(), getDecimalSeparatorName(value));
-        }
-        return result;
-    }
-
-    private static String getDecimalSeparatorName(DecimalSeparatorTypeEnum decimalSeparatorTypeEnum) {
-        return decimalSeparatorTypeEnum != null ? getCoreMessages().getString(getCoreMessages().decimalSeparatorTypeEnum() + decimalSeparatorTypeEnum.getName()) : null;
+        return dataSourceTypeEnum != null ? I18nMessages.get(DATA_SOURCE_TYPE_ENUM_PREFIX + dataSourceTypeEnum.getName(), dataSourceTypeEnum.getName()) : null;
     }
 
     public static LinkedHashMap<String, String> getDateFormatTypeHashMap() {
         LinkedHashMap<String, String> dateFormatTypeHashMap = new LinkedHashMap<String, String>();
         for (DateFormatTypeEnum a : DateFormatTypeEnum.values()) {
-            String value = getCoreMessages().getString(getCoreMessages().dateFormatTypeEnum() + a.getName());
+            String value = I18nMessages.get(DATE_FORMAT_TYPE_ENUM_PREFIX + a.getName(), a.getName());
             dateFormatTypeHashMap.put(a.name(), value);
         }
 

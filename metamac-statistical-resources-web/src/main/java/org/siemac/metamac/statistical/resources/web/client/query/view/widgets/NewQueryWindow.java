@@ -42,6 +42,7 @@ import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomIntegerItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.external.SearchExternalItemLinkItem;
 import org.siemac.metamac.web.common.client.widgets.windows.search.SearchMultipleExternalItemPaginatedWindow;
@@ -112,8 +113,7 @@ public class NewQueryWindow extends CustomWindow {
                 form.markForRedraw();
             }
         });
-        CustomSelectItem typeSelectorItem = new CustomSelectItem(QueryDS.TYPE, getConstants().queryType());
-        typeSelectorItem.setValueMap(CommonUtils.getQueryTypeHashMap());
+        I18nSelectItem typeSelectorItem = new I18nSelectItem(QueryDS.TYPE, getConstants().queryType(), QueryTypeEnum.values(), CommonUtils.QUERY_TYPE_ENUM_PREFIX);
         typeSelectorItem.setShowIfCondition(getFormItemIfPurposeSocialNetworkSelected());
         typeSelectorItem.addChangedHandler(new ChangedHandler() {
 

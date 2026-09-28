@@ -7,8 +7,8 @@ import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.widgets.CustomWindow;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 
-import com.smartgwt.client.widgets.form.fields.SelectItem;
 import com.smartgwt.client.widgets.form.fields.events.HasClickHandlers;
 
 public class VersionWindow extends CustomWindow {
@@ -23,9 +23,9 @@ public class VersionWindow extends CustomWindow {
         setHeight(100);
         setWidth(330);
 
-        SelectItem versionItem = new SelectItem(FIELD_VERSION, StatisticalResourcesWeb.getConstants().lifeCycleVersionType());
+        I18nSelectItem versionItem = new I18nSelectItem(FIELD_VERSION, StatisticalResourcesWeb.getConstants().lifeCycleVersionType(), VersionTypeEnum.values(),
+                CommonUtils.VERSION_TYPE_ENUM_PREFIX);
         versionItem.setRequired(true);
-        versionItem.setValueMap(CommonUtils.getVersionTypeHashMap());
 
         CustomButtonItem saveItem = new CustomButtonItem(FIELD_SAVE, MetamacWebCommon.getConstants().actionSave());
 

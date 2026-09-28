@@ -22,7 +22,7 @@ import org.siemac.metamac.web.common.client.widgets.actions.search.SearchPaginat
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.InternationalMainFormLayout;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomLinkItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
@@ -164,8 +164,9 @@ public class MultidatasetStructureCubePanel extends VLayout {
 
         ViewTextItem urn = new ViewTextItem(MultidatasetCubeDS.URN, getConstants().multidatasetStructureCubeURN());
 
-        CustomSelectItem resourceTypeToLink = new CustomSelectItem(MultidatasetCubeDS.RESOURCE_TYPE_TO_LINK, getConstants().multidatasetStructureCubeResourceTypeToLink());
-        resourceTypeToLink.setValueMap(CommonUtils.getStatisticalResourceTypeThatCanBeAddIntoACubeInMultidatasetHashMap());
+        StatisticalResourceTypeEnum[] resourceTypesAllowedInMultidatasetCube = {StatisticalResourceTypeEnum.DATASET, StatisticalResourceTypeEnum.QUERY};
+        I18nSelectItem resourceTypeToLink = new I18nSelectItem(MultidatasetCubeDS.RESOURCE_TYPE_TO_LINK, getConstants().multidatasetStructureCubeResourceTypeToLink(),
+                resourceTypesAllowedInMultidatasetCube, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
         resourceTypeToLink.setRequired(true);
         resourceTypeToLink.addChangedHandler(new ChangedHandler() {
 

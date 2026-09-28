@@ -1,7 +1,6 @@
 package org.siemac.metamac.statistical.resources.web.client.dataset.model.record;
 
 import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getConstants;
-import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getCoreMessages;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +11,7 @@ import org.siemac.metamac.statistical.resources.core.dto.constraint.KeyPartDto;
 import org.siemac.metamac.statistical.resources.core.dto.datasets.DsdDimensionDto;
 import org.siemac.metamac.statistical.resources.core.enume.constraint.domain.KeyPartTypeEnum;
 import org.siemac.metamac.statistical.resources.web.client.dataset.model.ds.DimensionConstraintsDS;
+import org.siemac.metamac.statistical.resources.web.client.enums.DatasetConstraintInclusionTypeEnum;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.shared.dtos.RangeDto;
 import org.siemac.metamac.web.common.client.utils.CommonWebUtils;
@@ -28,8 +28,8 @@ public class DimensionConstraintsRecord extends ListGridRecord {
     }
 
     public void setInclusionType(Boolean isIncluded) {
-        setAttribute(DimensionConstraintsDS.INCLUSION_TYPE, BooleanUtils.isTrue(isIncluded) ? getCoreMessages().datasetConstraintInclusionTypeEnumINCLUSION() : getCoreMessages()
-                .datasetConstraintInclusionTypeEnumEXCLUSION());
+        setAttribute(DimensionConstraintsDS.INCLUSION_TYPE, CommonUtils.getConstraintInclusionTypeName(
+                BooleanUtils.isTrue(isIncluded) ? DatasetConstraintInclusionTypeEnum.INCLUSION : DatasetConstraintInclusionTypeEnum.EXCLUSION));
     }
 
     public void setValues(List<KeyPartDto> keyParts) {
