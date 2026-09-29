@@ -320,16 +320,6 @@ public class CommonUtils {
     // STATISTICAL RESOURCE TYPE
     // -----------------------------------------------------------------------------------------
 
-    public static LinkedHashMap<String, String> getStatisticalResourceTypeHashMap() {
-        LinkedHashMap<String, String> statisticalResourceTypeHashMap = new LinkedHashMap<String, String>();
-        statisticalResourceTypeHashMap.put(new String(), new String());
-        for (StatisticalResourceTypeEnum c : StatisticalResourceTypeEnum.values()) {
-            String value = getCoreMessages().getString(getCoreMessages().statisticalResourceTypeEnum() + c.getName());
-            statisticalResourceTypeHashMap.put(c.toString(), value);
-        }
-        return statisticalResourceTypeHashMap;
-    }
-
     public static LinkedHashMap<String, String> getStatisticalResourceTypeThatCanBeAddIntoACubeInPublicationHashMap() {
         LinkedHashMap<String, String> statisticalResourceTypeHashMap = new LinkedHashMap<String, String>();
         statisticalResourceTypeHashMap.put(StatisticalResourceTypeEnum.DATASET.name(), getStatisticalResourceTypeName(StatisticalResourceTypeEnum.DATASET));
