@@ -76,6 +76,10 @@ public class CommonUtils {
     public static final String                          DECIMAL_SEPARATOR_TYPE_ENUM_PREFIX         = "decimalSeparatorTypeEnum";
     public static final String                          DATE_FORMAT_TYPE_ENUM_PREFIX               = "dateFormatTypeEnum";
 
+    public static final StatisticalResourceTypeEnum[]   RESOURCE_TYPES_ALLOWED_IN_PUBLICATION_CUBE = {StatisticalResourceTypeEnum.DATASET, StatisticalResourceTypeEnum.QUERY,
+            StatisticalResourceTypeEnum.MULTIDATASET, StatisticalResourceTypeEnum.COLLECTION, StatisticalResourceTypeEnum.URL};
+    public static final StatisticalResourceTypeEnum[]   RESOURCE_TYPES_ALLOWED_IN_MULTIDATASET_CUBE = {StatisticalResourceTypeEnum.DATASET, StatisticalResourceTypeEnum.QUERY};
+
     private static String                               metamacPortalBaseUrl;
     private static Integer                              maxNumberOfUpdatedDatasetInGroup;
     private static String                               externalDatasetTopicName;

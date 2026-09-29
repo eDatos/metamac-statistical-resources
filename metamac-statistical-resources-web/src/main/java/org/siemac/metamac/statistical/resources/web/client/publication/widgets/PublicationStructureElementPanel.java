@@ -214,10 +214,8 @@ public class PublicationStructureElementPanel extends VLayout {
             }
         });
 
-        StatisticalResourceTypeEnum[] resourceTypesAllowedInPublicationCube = {StatisticalResourceTypeEnum.DATASET, StatisticalResourceTypeEnum.QUERY, StatisticalResourceTypeEnum.MULTIDATASET,
-                StatisticalResourceTypeEnum.COLLECTION, StatisticalResourceTypeEnum.URL};
         I18nSelectItem resourceTypeToLink = new I18nSelectItem(ElementLevelDS.RESOURCE_TYPE_TO_LINK, getConstants().publicationStructureElementResourceTypeToLink(),
-                resourceTypesAllowedInPublicationCube, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
+                CommonUtils.RESOURCE_TYPES_ALLOWED_IN_PUBLICATION_CUBE, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
         resourceTypeToLink.setRequired(true);
         resourceTypeToLink.addChangedHandler(new ChangedHandler() {
 

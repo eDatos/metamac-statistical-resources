@@ -164,9 +164,8 @@ public class MultidatasetStructureCubePanel extends VLayout {
 
         ViewTextItem urn = new ViewTextItem(MultidatasetCubeDS.URN, getConstants().multidatasetStructureCubeURN());
 
-        StatisticalResourceTypeEnum[] resourceTypesAllowedInMultidatasetCube = {StatisticalResourceTypeEnum.DATASET, StatisticalResourceTypeEnum.QUERY};
         I18nSelectItem resourceTypeToLink = new I18nSelectItem(MultidatasetCubeDS.RESOURCE_TYPE_TO_LINK, getConstants().multidatasetStructureCubeResourceTypeToLink(),
-                resourceTypesAllowedInMultidatasetCube, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
+                CommonUtils.RESOURCE_TYPES_ALLOWED_IN_MULTIDATASET_CUBE, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
         resourceTypeToLink.setRequired(true);
         resourceTypeToLink.addChangedHandler(new ChangedHandler() {
 
