@@ -24,7 +24,7 @@ public class VersionWindow extends CustomWindow {
         setWidth(330);
 
         I18nSelectItem versionItem = new I18nSelectItem(FIELD_VERSION, StatisticalResourcesWeb.getConstants().lifeCycleVersionType(), VersionTypeEnum.values(),
-                CommonUtils.VERSION_TYPE_ENUM_PREFIX);
+                CommonUtils.VERSION_TYPE_ENUM_PREFIX, false);
         versionItem.setRequired(true);
 
         CustomButtonItem saveItem = new CustomButtonItem(FIELD_SAVE, MetamacWebCommon.getConstants().actionSave());

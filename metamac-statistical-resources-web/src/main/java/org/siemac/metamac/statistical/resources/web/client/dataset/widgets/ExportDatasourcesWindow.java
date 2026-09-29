@@ -52,7 +52,7 @@ public class ExportDatasourcesWindow extends Window {
         });
 
         I18nSelectItem decimalSeparatorItem = new I18nSelectItem(FIELD_DECIMAL_SEPARATOR, getConstants().decimalSeparatorTypeEnumLabel(), DecimalSeparatorTypeEnum.values(),
-                CommonUtils.DECIMAL_SEPARATOR_TYPE_ENUM_PREFIX);
+                CommonUtils.DECIMAL_SEPARATOR_TYPE_ENUM_PREFIX, false);
         decimalSeparatorItem.setValue(DecimalSeparatorTypeEnum.POINT.name());
         decimalSeparatorItem.setAlign(Alignment.LEFT);
         decimalSeparatorItem.setWidth("*");

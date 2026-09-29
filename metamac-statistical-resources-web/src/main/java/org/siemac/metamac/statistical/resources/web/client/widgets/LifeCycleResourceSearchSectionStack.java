@@ -64,13 +64,13 @@ public abstract class LifeCycleResourceSearchSectionStack extends BaseAdvancedSe
         TextItem description = new TextItem(LifeCycleResourceDS.DESCRIPTION, getConstants().nameableStatisticalResourceDescription());
 
         I18nSelectItem nextVersionType = new I18nSelectItem(LifeCycleResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion(), NextVersionTypeEnum.values(),
-                CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX);
+                CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX, false);
         nextVersionType.setAllowEmptyValue(true);
 
         CustomDatePickerItem nextVersionDate = createFieldDateNextVersion();
 
         I18nSelectItem procStatus = new I18nSelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus(), ProcStatusEnum.values(),
-                CommonUtils.PROC_STATUS_ENUM_PREFIX);
+                CommonUtils.PROC_STATUS_ENUM_PREFIX, false);
         procStatus.setAllowEmptyValue(true);
 
         CustomCheckboxItem isLastVersion = new CustomCheckboxItem(LifeCycleResourceDS.LAST_VERSION, MetamacWebCommon.getConstants().isLastVersion());

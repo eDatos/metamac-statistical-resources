@@ -26,7 +26,7 @@ public abstract class SiemacMetadataResourceSearchSectionStack extends LifeCycle
         CustomDateItem newFeaturedUntilDate = new CustomDateItem(SiemacMetadataDS.FEATURED_UNTIL_DATE, getConstants().siemacMetadataStatisticalResourceFeaturedUntilDate());
 
         I18nSelectItem publicationStreamStatus = new I18nSelectItem(LifeCycleResourceDS.PUBLICATION_STREAM_STATUS, getConstants().publicationStreamStatus(), StreamMessageStatusEnum.values(),
-                CommonUtils.STREAM_MSG_STATUS_ENUM_PREFIX);
+                CommonUtils.STREAM_MSG_STATUS_ENUM_PREFIX, false);
         publicationStreamStatus.setAllowEmptyValue(true);
 
         advancedSearchForm.addFieldsInThePenultimePosition(titleAlternative, keywords, newNessUntilDate, newFeaturedUntilDate, publicationStreamStatus);
