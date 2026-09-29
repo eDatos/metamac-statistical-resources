@@ -114,6 +114,7 @@ public class NewQueryWindow extends CustomWindow {
             }
         });
         I18nSelectItem typeSelectorItem = new I18nSelectItem(QueryDS.TYPE, getConstants().queryType(), QueryTypeEnum.values(), CommonUtils.QUERY_TYPE_ENUM_PREFIX);
+        typeSelectorItem.setAllowEmptyValue(true);
         typeSelectorItem.setShowIfCondition(getFormItemIfPurposeSocialNetworkSelected());
         typeSelectorItem.addChangedHandler(new ChangedHandler() {
 

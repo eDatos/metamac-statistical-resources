@@ -178,6 +178,7 @@ public class QueryProductionDescriptorsEditionForm extends NavigationEnabledDyna
 
     private CustomSelectItem createTypeSelector() {
         I18nSelectItem typeSelectorItem = new I18nSelectItem(QueryDS.TYPE, getConstants().queryType(), QueryTypeEnum.values(), CommonUtils.QUERY_TYPE_ENUM_PREFIX);
+        typeSelectorItem.setAllowEmptyValue(true);
         typeSelectorItem.addChangedHandler(new ChangedHandler() {
 
             @Override

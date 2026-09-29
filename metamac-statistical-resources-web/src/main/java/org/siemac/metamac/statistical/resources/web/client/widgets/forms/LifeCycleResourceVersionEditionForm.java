@@ -92,6 +92,7 @@ public class LifeCycleResourceVersionEditionForm extends GroupDynamicForm {
 
         final I18nSelectItem nextVersion = new I18nSelectItem(VersionableResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion(), NextVersionTypeEnum.values(),
                 CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX);
+        nextVersion.setAllowEmptyValue(true);
         nextVersion.addChangedHandler(FormItemUtils.getMarkForRedrawChangedHandler(this));
         nextVersion.setValidators(new CustomRequiredValidator() {
 
