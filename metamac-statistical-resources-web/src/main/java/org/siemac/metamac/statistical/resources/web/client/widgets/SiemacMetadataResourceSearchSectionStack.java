@@ -27,6 +27,7 @@ public abstract class SiemacMetadataResourceSearchSectionStack extends LifeCycle
 
         I18nSelectItem publicationStreamStatus = new I18nSelectItem(LifeCycleResourceDS.PUBLICATION_STREAM_STATUS, getConstants().publicationStreamStatus(), StreamMessageStatusEnum.values(),
                 CommonUtils.STREAM_MSG_STATUS_ENUM_PREFIX);
+        publicationStreamStatus.setAllowEmptyValue(true);
 
         advancedSearchForm.addFieldsInThePenultimePosition(titleAlternative, keywords, newNessUntilDate, newFeaturedUntilDate, publicationStreamStatus);
     }

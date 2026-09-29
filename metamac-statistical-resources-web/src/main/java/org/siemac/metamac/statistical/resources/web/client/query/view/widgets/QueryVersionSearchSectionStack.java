@@ -61,8 +61,10 @@ public class QueryVersionSearchSectionStack extends LifeCycleResourceSearchSecti
         SearchRelatedResourceLinkItem datasetVersion = createSearchDatasetVersionItem(QueryDS.RELATED_DATASET_VERSION, getConstants().queryDataset());
 
         I18nSelectItem status = new I18nSelectItem(QueryDS.STATUS, getConstants().queryStatus(), QueryStatusEnum.values(), CommonUtils.QUERY_STATUS_ENUM_PREFIX);
+        status.setAllowEmptyValue(true);
 
         I18nSelectItem type = new I18nSelectItem(QueryDS.TYPE, getConstants().queryType(), QueryTypeEnum.values(), CommonUtils.QUERY_TYPE_ENUM_PREFIX);
+        type.setAllowEmptyValue(true);
         CustomDateItem newNessUntilDate = new CustomDateItem(SiemacMetadataDS.NEWNESS_UNTIL_DATE, getConstants().siemacMetadataStatisticalResourceNewnessUntilDate());
         CustomDateItem newFeaturedUntilDate = new CustomDateItem(SiemacMetadataDS.FEATURED_UNTIL_DATE, getConstants().siemacMetadataStatisticalResourceFeaturedUntilDate());
 
