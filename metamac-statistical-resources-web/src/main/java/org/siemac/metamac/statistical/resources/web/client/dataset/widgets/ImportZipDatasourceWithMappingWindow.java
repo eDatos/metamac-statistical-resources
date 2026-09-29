@@ -8,7 +8,7 @@ import static org.siemac.metamac.statistical.resources.web.client.widgets.forms.
 import static org.siemac.metamac.statistical.resources.web.shared.utils.StatisticalResourcesSharedTokens.UPLOAD_RESOURCE_TYPE;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 
 import org.siemac.edatos.core.common.constants.shared.SDMXCommonRegExpV2_1;
@@ -311,9 +311,7 @@ public abstract class ImportZipDatasourceWithMappingWindow extends UploadResourc
     }
 
     private CustomSelectItem addFieldProcStatus() {
-        List<ProcStatusEnum> allowedProcStatusList = new ArrayList<ProcStatusEnum>(Arrays.asList(ProcStatusEnum.values()));
-        allowedProcStatusList.remove(ProcStatusEnum.VALIDATION_REJECTED);
-        ProcStatusEnum[] allowedProcStatus = allowedProcStatusList.toArray(new ProcStatusEnum[allowedProcStatusList.size()]);
+        ProcStatusEnum[] allowedProcStatus = EnumSet.complementOf(EnumSet.of(ProcStatusEnum.VALIDATION_REJECTED)).toArray(new ProcStatusEnum[0]);
         final I18nSelectItem procStatus = new I18nSelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus(), allowedProcStatus,
                 CommonUtils.PROC_STATUS_ENUM_PREFIX);
         procStatus.setRequired(true);
