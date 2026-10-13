@@ -88,6 +88,7 @@ import org.siemac.metamac.statistical.resources.core.dto.query.CodeItemDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.PurposeDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionBaseDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionDto;
+import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.StatisticalResourceTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.utils.IstacTimeGranularityCodeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.utils.IstacTimeUtils;
@@ -848,6 +849,20 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
 
         // Delete
         getDatasetService().deleteDatasetVersion(ctx, urn);
+    }
+
+    @Override
+    public void deleteDatasetVersionData(ServiceContext ctx, String urn) throws MetamacException {
+        // Security
+        DatasetsSecurityUtils.canDeleteDatasetVersionData(ctx);
+
+        // Delete data (metadata is kept)
+        DatasetVersion datasetVersion = getDatasetService().deleteDatasetVersionData(ctx, urn);
+
+        // Notify the change to the stream messaging service (like Apache Kafka), as in any other published version change. External users are not notified
+        if (ProcStatusEnum.PUBLISHED.equals(datasetVersion.getSiemacMetadataStatisticalResource().getProcStatus())) {
+            datasetLifecycleService.sendNewVersionPublishedStreamMessageByResource(ctx, datasetVersion);
+        }
     }
 
     @Override

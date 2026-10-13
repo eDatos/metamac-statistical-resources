@@ -116,6 +116,8 @@ Application FacadeStatisticalResources {
 			@DatasetVersionDto copyDatasetVersion(@DatasetVersionDto datasetVersionDto) throws MetamacException;
             "Deletes dataset"
             deleteDatasetVersion(String urn) throws MetamacException;
+            "Deletes only the data of a dataset version (administration)"
+            void deleteDatasetVersionData(String urn) throws MetamacException;
             "Finds datasets by criteria"
             MetamacCriteriaResult<@DatasetVersionBaseDto> findDatasetsVersionsByCondition(MetamacCriteria criteria) throws MetamacException;
             "Retrieves a dataset by URN"

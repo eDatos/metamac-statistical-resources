@@ -789,6 +789,25 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         tryToDeleteDatasetRepository(datasetRepositoryId);
     }
 
+    @Override
+    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn) throws MetamacException {
+        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn);
+        DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
+        checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
+        String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
+        if (datasetRepositoryId != null) {
+            try {
+                log.info("The dataset table will be deleted from the repository when trying to delete the data of the dataset version. Dataset = {}", datasetRepositoryId);
+                statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
+            } catch (ApplicationException e) {
+                throw new MetamacException(e, ServiceExceptionType.UNKNOWN, "Error removing datasetRepository " + datasetRepositoryId);
+            }
+            datasetVersion.setDatasetRepositoryId(null);
+        }
+
+        return getDatasetVersionRepository().save(datasetVersion);
+    }
+
     private void updateReplacedVersionIsReplacedByVersion(DatasetVersion datasetVersion) {
         RelatedResource previousResource = datasetVersion.getSiemacMetadataStatisticalResource().getReplacesVersion();
         if (previousResource.getDatasetVersion() != null) {
