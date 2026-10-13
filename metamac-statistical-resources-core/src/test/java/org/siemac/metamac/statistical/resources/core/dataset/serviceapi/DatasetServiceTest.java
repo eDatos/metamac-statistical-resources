@@ -691,6 +691,41 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         datasetService.retrieveDatasetVersionByUrn(getServiceContextWithoutPrincipal(), urn);
     }
 
+    @Override
+    @Test
+    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    public void testDeleteDatasetVersionData() throws Exception {
+        DatasetVersion datasetVersion = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME);
+        String urn = getResourceUrn(datasetVersion);
+        String datasetRepositoryId = datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId();
+        assertNotNull(datasetRepositoryId);
+        DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        Mockito.verify(datasetRepositoriesServiceFacade).deleteDatasetRepository(datasetRepositoryId);
+        assertNull(updated.getDatasetRepositoryId());
+        DatasetVersion retrieved = datasetService.retrieveDatasetVersionByUrn(getServiceContextWithoutPrincipal(), urn);
+        assertNull(retrieved.getDatasetRepositoryId());
+        assertEquals(ProcStatusEnum.PUBLISHED, retrieved.getSiemacMetadataStatisticalResource().getProcStatus());
+    }
+
+    @Test
+    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    public void testDeleteDatasetVersionDataWithoutData() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME));
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        Mockito.reset(datasetRepositoriesServiceFacade);
+
+        DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+
+        assertNull(updated.getDatasetRepositoryId());
+        Mockito.verify(datasetRepositoriesServiceFacade, Mockito.never()).deleteDatasetRepository(Mockito.anyString());
+    }
+
+    @Test
+    public void testDeleteDatasetVersionDataUrnRequired() throws Exception {
+        expectedMetamacException(new MetamacException(ServiceExceptionType.PARAMETER_REQUIRED, ServiceExceptionParameters.DATASET_VERSION_URN));
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), null);
+    }
+
     @Test
     @MetamacMock(DATASET_VERSION_56_DRAFT_WITH_DATASOURCE_AND_QUERIES_NAME)
     public void testDeleteDatasetVersionProcStatusDraft() throws Exception {
