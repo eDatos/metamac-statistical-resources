@@ -27,6 +27,7 @@ import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.client.utils.PlaceRequestUtils;
 import org.siemac.metamac.statistical.resources.web.client.utils.ResourceFieldUtils;
 import org.siemac.metamac.statistical.resources.web.client.utils.StatisticalResourcesRecordUtils;
+import org.siemac.metamac.statistical.resources.web.client.widgets.windows.DeleteDatasetVersionDataWindow;
 import org.siemac.metamac.statistical.resources.web.client.widgets.windows.ValidationRejectionWindow;
 import org.siemac.metamac.statistical.resources.web.shared.criteria.DatasetVersionWebCriteria;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetVersionsResult;
@@ -39,6 +40,7 @@ import org.siemac.metamac.statistical.resources.web.shared.external.GetStatistic
 import org.siemac.metamac.statistical.resources.web.shared.external.GetTemporalGranularitiesListResult;
 import org.siemac.metamac.web.common.client.widgets.BaseAdvancedSearchSectionStack;
 import org.siemac.metamac.web.common.client.widgets.CustomToolStripButton;
+import org.siemac.metamac.web.common.client.widgets.WarningWindow;
 
 import com.google.gwt.user.client.ui.Widget;
 import com.google.inject.Inject;
@@ -53,9 +55,11 @@ public class DatasetListViewImpl extends StatisticalResourceUpdateMultipleResour
     private DatasetVersionSearchSectionStack     searchSectionStack;
 
     private CustomToolStripButton                importDatasourcesButton;
+    private CustomToolStripButton                deleteDatasetVersionDataButton;
 
     private ImportZipDatasourceWithMappingWindow importZipDatasourceWithMappingWindow;
     private NewDatasetWindow                     newDatasetWindow;
+    private DeleteDatasetVersionDataWindow       deleteDatasetVersionDataWindow;
 
     @Inject
     public DatasetListViewImpl() {
@@ -64,6 +68,11 @@ public class DatasetListViewImpl extends StatisticalResourceUpdateMultipleResour
         // ToolStrip
         importDatasourcesButton = createImportDatasourcesButton();
         toolStrip.addButton(importDatasourcesButton);
+
+        // Administration: delete the data (not the metadata) of a dataset version
+        createDeleteDatasetVersionDataWindow();
+        deleteDatasetVersionDataButton = createDeleteDatasetVersionDataButton();
+        toolStrip.addButton(deleteDatasetVersionDataButton);
 
         // ListGrid
 
@@ -116,8 +125,48 @@ public class DatasetListViewImpl extends StatisticalResourceUpdateMultipleResour
         resetVisibilityButtonsByOperation();
     }
 
+    private CustomToolStripButton createDeleteDatasetVersionDataButton() {
+        CustomToolStripButton button = new CustomToolStripButton(getConstants().deleteDatasetVersionData(),
+                org.siemac.metamac.web.common.client.resources.GlobalResources.RESOURCE.deleteListGrid().getURL());
+        button.setVisible(DatasetClientSecurityUtils.canDeleteDatasetVersionData());
+        button.addClickHandler(new ClickHandler() {
+
+            @Override
+            public void onClick(ClickEvent event) {
+                deleteDatasetVersionDataWindow.show();
+            }
+        });
+        return button;
+    }
+
+    private void createDeleteDatasetVersionDataWindow() {
+        deleteDatasetVersionDataWindow = new DeleteDatasetVersionDataWindow(getConstants().deleteDatasetVersionData(), getConstants().deleteDatasetVersionDataOptionsMessage());
+        deleteDatasetVersionDataWindow.setVisible(false);
+        deleteDatasetVersionDataWindow.getDeleteButtonHandlers().addClickHandler(new com.smartgwt.client.widgets.form.fields.events.ClickHandler() {
+
+            @Override
+            public void onClick(com.smartgwt.client.widgets.form.fields.events.ClickEvent event) {
+                if (deleteDatasetVersionDataWindow.validate()) {
+                    final String datasetVersionUrn = deleteDatasetVersionDataWindow.getDatasetVersionUrn();
+
+                    final WarningWindow warningWindow = new WarningWindow(getConstants().warning(), getConstants().deleteDatasetVersionDataWarning());
+                    warningWindow.setCancelable(true);
+                    warningWindow.getAcceptButton().addClickHandler(new ClickHandler() {
+
+                        @Override
+                        public void onClick(ClickEvent event) {
+                            getUiHandlers().deleteDatasetVersionData(datasetVersionUrn);
+                            deleteDatasetVersionDataWindow.hide();
+                        }
+                    });
+                }
+            }
+        });
+    }
+
     private void resetVisibilityButtonsByOperation() {
         importDatasourcesButton.setVisible(DatasetClientSecurityUtils.canImportDatasourcesInStatisticalOperation());
+        deleteDatasetVersionDataButton.setVisible(DatasetClientSecurityUtils.canDeleteDatasetVersionData());
         if (this.newButton != null) {
             this.newButton.setVisible(canCreate());
         }
