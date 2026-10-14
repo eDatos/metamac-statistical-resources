@@ -794,6 +794,11 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn);
         DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
         checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
+
+        if (getDatasetVersionRepository().isLastVersion(datasetVersionUrn)) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_VERSION, datasetVersionUrn);
+        }
+
         String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
         if (datasetRepositoryId == null) {
             throw new MetamacException(ServiceExceptionType.DATASET_NO_DATA, datasetVersionUrn);

@@ -693,9 +693,9 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
 
     @Override
     @Test
-    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
     public void testDeleteDatasetVersionData() throws Exception {
-        DatasetVersion datasetVersion = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME);
+        DatasetVersion datasetVersion = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME);
         String urn = getResourceUrn(datasetVersion);
         String datasetRepositoryId = datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId();
         assertNotNull(datasetRepositoryId);
@@ -708,13 +708,22 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
     }
 
     @Test
-    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
     public void testDeleteDatasetVersionDataWithoutData() throws Exception {
-        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME));
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME));
         datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
         Mockito.reset(datasetRepositoriesServiceFacade);
 
         expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+    }
+
+    @Test
+    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    public void testDeleteDatasetVersionDataErrorLastVersion() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME));
+
+        expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_VERSION, urn));
         datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
     }
 
