@@ -21,6 +21,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.domain.CodeDimensio
 import org.siemac.metamac.statistical.resources.core.dto.datasets.DsdAttributeInstanceDto;
 import org.siemac.metamac.statistical.resources.core.dto.datasets.DsdGranularityAttributeInstanceDto;
 import org.siemac.metamac.statistical.resources.core.error.ServiceExceptionType;
+import org.siemac.metamac.statistical.resources.core.utils.AttributesUtils;
 import org.siemac.metamac.statistical.resources.core.utils.SrmMockUtils;
 
 /**
@@ -148,6 +149,26 @@ public class CsvAttributesParserTest {
 
         assertTrue(parser.getExceptions().isEmpty());
         assertEquals(value, valueInstances.get(0).getValue().getStringValue());
+    }
+
+    @Test
+    public void testNewFormat_valueInstance_roundTripOfExportEscaping() throws Exception {
+        List<String> values = Arrays.asList("first\tsecond", "line1\nline2", "say \"hi\"", " spaces at both ends ", "a | b", "$\\frac{a}{b}$");
+        StringBuilder tsv = new StringBuilder(NEW_FORMAT_HEADER);
+        for (String value : values) {
+            tsv.append("\n").append(ATTRIBUTE_ID).append("\tVALUE\t").append(TIME_DIMENSION_ID).append("\t2010\t").append(AttributesUtils.escapeValueForTsv(value));
+        }
+
+        CsvAttributesParser parser = buildParser(tsv.toString(), VALID_GRANULARITY_CODES, CODELIST_URN);
+
+        List<DsdAttributeInstanceDto> valueInstances = new ArrayList<>();
+        parseAllLines(parser, valueInstances, new ArrayList<DsdGranularityAttributeInstanceDto>(), externalItemsWithoutMatchingCode());
+
+        assertTrue(parser.getExceptions().isEmpty());
+        assertEquals(values.size(), valueInstances.size());
+        for (int i = 0; i < values.size(); i++) {
+            assertEquals(values.get(i), valueInstances.get(i).getValue().getStringValue());
+        }
     }
 
     // The parser only sets string values for attributes that have external items, even when no code matches
