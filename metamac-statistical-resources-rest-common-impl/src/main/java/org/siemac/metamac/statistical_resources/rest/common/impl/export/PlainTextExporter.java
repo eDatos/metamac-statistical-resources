@@ -15,6 +15,7 @@ import org.apache.commons.lang.StringUtils;
 import org.siemac.metamac.core.common.exception.MetamacException;
 import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.LocalisedString;
+import org.siemac.metamac.statistical.resources.core.utils.AttributesUtils;
 import org.siemac.metamac.statistical_resources.rest.common.impl.export.enume.LabelVisualisationModeEnum;
 import org.siemac.metamac.statistical_resources.rest.common.impl.export.enume.ResourcesFormat;
 import org.siemac.metamac.statistical_resources.rest.common.impl.export.utils.ExportUtils;
@@ -233,6 +234,8 @@ public class PlainTextExporter {
     private String formattedText(String text) {
         if (ResourcesFormat.CSV.equals(format)) {
             text = StringEscapeUtils.escapeCsv(text);
+        } else if (ResourcesFormat.TSV.equals(format)) {
+            text = AttributesUtils.escapeValueForTsv(text);
         }
         return text;
     }
