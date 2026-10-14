@@ -795,17 +795,18 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
         checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
         String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
+        datasetVersion.setDatasetRepositoryId(null);
+        datasetVersion = getDatasetVersionRepository().save(datasetVersion);
         if (datasetRepositoryId != null) {
             try {
-                log.info("The dataset table will be deleted from the repository when trying to delete the data of the dataset version. Dataset = {}", datasetRepositoryId);
+                log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
                 statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
             } catch (ApplicationException e) {
                 throw new MetamacException(e, ServiceExceptionType.UNKNOWN, "Error removing datasetRepository " + datasetRepositoryId);
             }
-            datasetVersion.setDatasetRepositoryId(null);
         }
 
-        return getDatasetVersionRepository().save(datasetVersion);
+        return datasetVersion;
     }
 
     private void updateReplacedVersionIsReplacedByVersion(DatasetVersion datasetVersion) {
