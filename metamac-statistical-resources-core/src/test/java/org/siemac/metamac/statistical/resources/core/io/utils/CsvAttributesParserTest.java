@@ -50,8 +50,12 @@ public class CsvAttributesParserTest {
     }
 
     private void parseAllLines(CsvAttributesParser parser, List<DsdAttributeInstanceDto> valueInstances, List<DsdGranularityAttributeInstanceDto> granularityInstances) throws Exception {
+        parseAllLines(parser, valueInstances, granularityInstances, new HashMap<String, List<ExternalItemDto>>());
+    }
+
+    private void parseAllLines(CsvAttributesParser parser, List<DsdAttributeInstanceDto> valueInstances, List<DsdGranularityAttributeInstanceDto> granularityInstances,
+            Map<String, List<ExternalItemDto>> externalItems) throws Exception {
         Map<String, List<CodeDimension>> codeDimensions = new HashMap<>();
-        Map<String, List<ExternalItemDto>> externalItems = new HashMap<>();
         String idAttribute;
         do {
             idAttribute = parser.nextLine(valueInstances, granularityInstances, codeDimensions, externalItems);
@@ -130,6 +134,29 @@ public class CsvAttributesParserTest {
         assertEquals(ATTRIBUTE_ID, valueInstances.get(0).getAttributeId());
         assertEquals(ATTRIBUTE_ID, granularityInstances.get(0).getAttributeId());
         assertEquals(Arrays.asList("A", "Q"), granularityInstances.get(0).getGranularityCodesByDimension().get(TIME_DIMENSION_ID));
+    }
+
+    @Test
+    public void testNewFormat_valueInstance_keepsBackslashes() throws Exception {
+        String value = "$\\frac{a}{b}$ \\\\x l\\'estat";
+        String tsv = NEW_FORMAT_HEADER + "\n" + ATTRIBUTE_ID + "\tVALUE\t" + TIME_DIMENSION_ID + "\t2010\t" + value;
+
+        CsvAttributesParser parser = buildParser(tsv, VALID_GRANULARITY_CODES, CODELIST_URN);
+
+        List<DsdAttributeInstanceDto> valueInstances = new ArrayList<>();
+        parseAllLines(parser, valueInstances, new ArrayList<DsdGranularityAttributeInstanceDto>(), externalItemsWithoutMatchingCode());
+
+        assertTrue(parser.getExceptions().isEmpty());
+        assertEquals(value, valueInstances.get(0).getValue().getStringValue());
+    }
+
+    // The parser only sets string values for attributes that have external items, even when no code matches
+    private Map<String, List<ExternalItemDto>> externalItemsWithoutMatchingCode() {
+        ExternalItemDto externalItem = new ExternalItemDto();
+        externalItem.setCode("NOT_A_VALUE");
+        Map<String, List<ExternalItemDto>> externalItems = new HashMap<>();
+        externalItems.put(ATTRIBUTE_ID, Collections.singletonList(externalItem));
+        return externalItems;
     }
 
     // ─── Granularity code validation ─────────────────────────────────────────────
