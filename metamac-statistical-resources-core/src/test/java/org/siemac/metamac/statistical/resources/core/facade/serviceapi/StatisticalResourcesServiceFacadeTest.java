@@ -1620,6 +1620,16 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
         assertNotNull(datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId());
     }
 
+    @Test
+    @MetamacMock({DATASET_VERSION_14_OPER_03_CODE_01_PUBLISHED_NAME})
+    public void testDeleteDatasetVersionDataErrorWithoutData() throws Exception {
+        String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_14_OPER_03_CODE_01_PUBLISHED_NAME).getSiemacMetadataStatisticalResource().getUrn();
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn);
+
+        expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn);
+    }
+
     @Override
     @Test
     @MetamacMock({DATASET_VERSION_09_OPER_0001_CODE_000003_NAME, DATASET_VERSION_10_OPER_0002_CODE_000001_NAME, DATASET_VERSION_11_OPER_0002_CODE_000002_NAME})

@@ -714,10 +714,8 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
         Mockito.reset(datasetRepositoriesServiceFacade);
 
-        DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
-
-        assertNull(updated.getDatasetRepositoryId());
-        Mockito.verify(datasetRepositoriesServiceFacade, Mockito.never()).deleteDatasetRepository(Mockito.anyString());
+        expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
     }
 
     @Test
