@@ -38,6 +38,7 @@ import org.siemac.metamac.statistical.resources.web.shared.external.GetDsdsWitho
 import org.siemac.metamac.statistical.resources.web.shared.external.GetGeographicalGranularitiesListResult;
 import org.siemac.metamac.statistical.resources.web.shared.external.GetStatisticalOperationsPaginatedListResult;
 import org.siemac.metamac.statistical.resources.web.shared.external.GetTemporalGranularitiesListResult;
+import org.siemac.metamac.web.common.client.resources.GlobalResources;
 import org.siemac.metamac.web.common.client.widgets.BaseAdvancedSearchSectionStack;
 import org.siemac.metamac.web.common.client.widgets.CustomToolStripButton;
 import org.siemac.metamac.web.common.client.widgets.WarningWindow;
@@ -127,7 +128,7 @@ public class DatasetListViewImpl extends StatisticalResourceUpdateMultipleResour
 
     private CustomToolStripButton createDeleteDatasetVersionDataButton() {
         CustomToolStripButton button = new CustomToolStripButton(getConstants().deleteDatasetVersionData(),
-                org.siemac.metamac.web.common.client.resources.GlobalResources.RESOURCE.deleteListGrid().getURL());
+                GlobalResources.RESOURCE.deleteListGrid().getURL());
         button.setVisible(DatasetClientSecurityUtils.canDeleteDatasetVersionData());
         button.addClickHandler(new ClickHandler() {
 
@@ -366,7 +367,7 @@ public class DatasetListViewImpl extends StatisticalResourceUpdateMultipleResour
 
     private CustomToolStripButton createImportDatasourcesButton() {
         CustomToolStripButton importDatasourcesButton = new CustomToolStripButton(getConstants().actionLoadDatasourcesZip(),
-                org.siemac.metamac.web.common.client.resources.GlobalResources.RESOURCE.importResource().getURL());
+                GlobalResources.RESOURCE.importResource().getURL());
         importDatasourcesButton.setVisible(DatasetClientSecurityUtils.canImportDatasourcesInStatisticalOperation());
         importDatasourcesButton.addClickHandler(new ClickHandler() {
 
