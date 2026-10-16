@@ -26,6 +26,10 @@ import "classpath:/btdesign/metamac-statistical-resources-core-constraints-dtos.
 
 import "classpath:/btdesign/metamac-statistical-resources-core-caches.btdesign"
 
+import "classpath:/btdesign/metamac-statistical-resources-core-audit.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-audit-dtos.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-audit-enums.btdesign"
+
 import "classpath:/btdesign/metamac-statistical-resources-core-facades.btdesign"
 
 Application StatisticalResources {

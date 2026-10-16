@@ -46,6 +46,9 @@ public enum StatisticalResourcesCriteriaPropertyEnum {
     QUERY_STATUS,
     QUERY_TYPE,
 
+    // AuditEvent
+    AUDIT_EVENT_TYPE,
+
     // Others
     LAST_VERSION;
 

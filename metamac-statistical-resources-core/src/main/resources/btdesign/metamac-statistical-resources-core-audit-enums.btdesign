@@ -1,0 +1,12 @@
+Application AuditStatisticalResourcesEnums {
+	basePackage=org.siemac.metamac.statistical.resources
+
+	Module audit_enums {
+		basePackage=org.siemac.metamac.statistical.resources.core.enume.audit
+
+		"Types of the events stored in the audit table"
+		enum AuditEventTypeEnum {
+			DATASET_VERSION_DATA_DELETED
+		}
+	}
+}
