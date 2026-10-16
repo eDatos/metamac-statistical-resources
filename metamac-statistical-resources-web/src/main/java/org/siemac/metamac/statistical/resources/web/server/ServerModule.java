@@ -1,6 +1,7 @@
 package org.siemac.metamac.statistical.resources.web.server;
 
 import org.siemac.metamac.statistical.resources.web.server.handlers.ValidateTicketActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.administration.GetAuditEventsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetHelpUrlActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetInitialValuesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetLatestResourceVersionActionHandler;
@@ -13,17 +14,16 @@ import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.Crea
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteCategorisationsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteDatasetAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteDatasetConstraintActionHandler;
-import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteGranularityAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteDatasetVersionsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteDatasourcesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteDatasourcesNotUsedActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.DeleteGranularityAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.EndCategorisationsValidityActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.ExportAttributesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.ExportDatasourcesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetCodelistsWithVariableActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetAttributesActionHandler;
-import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetGranularityAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetCategorisationsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetConstraintActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetDimensionCoverageActionHandler;
@@ -36,13 +36,14 @@ import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetD
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetVersionsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasetsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetDatasourcesByDatasetActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetGranularityAttributeInstancesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetItemsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetMultipleDatasetVersionsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.GetVersionsOfDatasetActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveDatasetAttributeInstanceActionHandler;
-import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveGranularityAttributeInstanceActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveDatasetVersionActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveDatasourceActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveGranularityAttributeInstanceActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.SaveRegionActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.UpdateDatasetVersionMetadataInGroupActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.dataset.UpdateDatasetVersionProcStatusActionHandler;
@@ -104,6 +105,7 @@ import org.siemac.metamac.statistical.resources.web.server.handlers.query.Update
 import org.siemac.metamac.statistical.resources.web.server.handlers.query.UpdateQueryVersionsProcStatusActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.task.DeleteDatasetVersionDataActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.task.ReloadKafkaTopicActionHandler;
+import org.siemac.metamac.statistical.resources.web.shared.administration.GetAuditEventsAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetHelpUrlAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetInitialValuesAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetLatestResourceVersionAction;
@@ -117,17 +119,16 @@ import org.siemac.metamac.statistical.resources.web.shared.dataset.CreateDataset
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteCategorisationsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteDatasetAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteDatasetConstraintAction;
-import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteGranularityAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteDatasetVersionsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteDatasourcesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteDatasourcesNotUsedAction;
+import org.siemac.metamac.statistical.resources.web.shared.dataset.DeleteGranularityAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.EndCategorisationsValidityAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.ExportAttributesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.ExportDatasourcesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetCodelistsWithVariableAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetAttributesAction;
-import org.siemac.metamac.statistical.resources.web.shared.dataset.GetGranularityAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetCategorisationsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetConstraintAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetDimensionCoverageAction;
@@ -140,13 +141,14 @@ import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetVer
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetVersionsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasourcesByDatasetAction;
+import org.siemac.metamac.statistical.resources.web.shared.dataset.GetGranularityAttributeInstancesAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetItemsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetMultipleDatasetVersionsAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetVersionsOfDatasetAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveDatasetAttributeInstanceAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveDatasetVersionAction;
-import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveGranularityAttributeInstanceAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveDatasourceAction;
+import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveGranularityAttributeInstanceAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.SaveRegionAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.UpdateDatasetVersionMetadataInGroupAction;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.UpdateDatasetVersionProcStatusAction;
@@ -365,6 +367,9 @@ public class ServerModule extends HandlerModule {
 
         // DELETE DATASET VERSION DATA
         bindHandler(DeleteDatasetVersionDataAction.class, DeleteDatasetVersionDataActionHandler.class);
+
+        // AUDIT EVENTS
+        bindHandler(GetAuditEventsAction.class, GetAuditEventsActionHandler.class);
 
         // This action should be removed to use CAS authentication
         bindHandler(MockCASUserAction.class, MockCASUserActionHandler.class);

@@ -2,13 +2,14 @@ package org.siemac.metamac.statistical.resources.web.client.widgets.windows;
 
 import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getConstants;
 
+import org.siemac.metamac.core.common.dto.InternationalStringDto;
 import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
 
-import com.smartgwt.client.types.TitleOrientation;
 import com.smartgwt.client.widgets.Label;
 import com.smartgwt.client.widgets.Window;
 import com.smartgwt.client.widgets.events.CloseClickEvent;
@@ -20,9 +21,12 @@ import com.smartgwt.client.widgets.layout.VLayout;
 
 public class DeleteDatasetVersionDataWindow extends Window {
 
-    private static final int    WINDOW_WIDTH = 600;
-    private static final String FIELD_URN    = "dataset-version-urn-delete-data";
-    private static final String FIELD_ACCEPT = "accept-delete-data";
+    private static final int    WINDOW_WIDTH        = 600;
+    private static final int    URN_WIDTH           = 350;
+    private static final int    JUSTIFICATION_WIDTH = 520;
+    private static final String FIELD_URN           = "dataset-version-urn-delete-data";
+    private static final String FIELD_JUSTIFICATION = "justification-delete-data";
+    private static final String FIELD_ACCEPT        = "accept-delete-data";
 
     private CustomDynamicForm   form;
 
@@ -61,16 +65,18 @@ public class DeleteDatasetVersionDataWindow extends Window {
         label.setMargin(10);
 
         RequiredTextItem urnItem = new RequiredTextItem(FIELD_URN, getConstants().deleteDatasetVersionDataUrn());
-        urnItem.setTitleOrientation(TitleOrientation.TOP);
-        urnItem.setWidth("*");
+        urnItem.setWidth(URN_WIDTH);
+
+        MultiLanguageRichTextEditorItem justificationItem = new MultiLanguageRichTextEditorItem(FIELD_JUSTIFICATION, getConstants().deleteDatasetVersionDataJustification());
+        justificationItem.setTitleColSpan(2);
+        justificationItem.setWidth(JUSTIFICATION_WIDTH);
 
         CustomButtonItem acceptItem = new CustomButtonItem(FIELD_ACCEPT, MetamacWebCommon.getConstants().accept());
 
         form = new CustomDynamicForm();
         form.setWidth100();
-        form.setNumCols(1);
         form.setMargin(5);
-        form.setFields(urnItem, acceptItem);
+        form.setFields(urnItem, justificationItem, acceptItem);
 
         VLayout layout = new VLayout();
         layout.setWidth100();
@@ -87,6 +93,10 @@ public class DeleteDatasetVersionDataWindow extends Window {
 
     public HasClickHandlers getDeleteButtonHandlers() {
         return form.getItem(FIELD_ACCEPT);
+    }
+
+    public InternationalStringDto getJustification() {
+        return form.getValueAsInternationalStringDto(FIELD_JUSTIFICATION);
     }
 
     public String getDatasetVersionUrn() {
