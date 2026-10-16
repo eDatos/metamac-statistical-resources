@@ -103,6 +103,7 @@ import org.fornax.cartridges.sculptor.framework.accessapi.ConditionalCriteriaBui
 import org.fornax.cartridges.sculptor.framework.domain.PagedResult;
 import org.fornax.cartridges.sculptor.framework.domain.PagingParameter;
 import org.fornax.cartridges.sculptor.framework.errorhandling.ApplicationException;
+import org.fornax.cartridges.sculptor.framework.errorhandling.ServiceContext;
 import org.joda.time.DateTime;
 import org.junit.After;
 import org.junit.Assert;
@@ -117,6 +118,8 @@ import org.siemac.metamac.core.common.exception.MetamacExceptionItem;
 import org.siemac.metamac.core.common.test.utils.mocks.configuration.MetamacMock;
 import org.siemac.metamac.core.common.util.CoreCommonUtil;
 import org.siemac.metamac.statistical.resources.core.StatisticalResourcesBaseTest;
+import org.siemac.metamac.statistical.resources.core.audit.domain.AuditEvent;
+import org.siemac.metamac.statistical.resources.core.audit.serviceapi.AuditService;
 import org.siemac.metamac.statistical.resources.core.base.constants.ProcStatusForActionsConstants;
 import org.siemac.metamac.statistical.resources.core.base.domain.SiemacMetadataStatisticalResource;
 import org.siemac.metamac.statistical.resources.core.base.domain.VersionableStatisticalResource;
@@ -179,6 +182,9 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
 
     @Autowired
     private DatasetService                   datasetService;
+
+    @Autowired
+    private AuditService                     auditService;
 
     @Autowired
     private DatasetVersionRepository         datasetVersionRepository;
@@ -699,7 +705,7 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         String urn = getResourceUrn(datasetVersion);
         String datasetRepositoryId = datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId();
         assertNotNull(datasetRepositoryId);
-        DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, null);
         Mockito.verify(datasetRepositoriesServiceFacade).deleteDatasetRepository(datasetRepositoryId);
         assertNull(updated.getDatasetRepositoryId());
         DatasetVersion retrieved = datasetService.retrieveDatasetVersionByUrn(getServiceContextWithoutPrincipal(), urn);
@@ -711,11 +717,11 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
     @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
     public void testDeleteDatasetVersionDataWithoutData() throws Exception {
         String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME));
-        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, null);
         Mockito.reset(datasetRepositoriesServiceFacade);
 
         expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
-        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, null);
     }
 
     @Test
@@ -724,13 +730,45 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME));
 
         expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_VERSION, urn));
-        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn);
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, null);
+    }
+
+    @Test
+    @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
+    public void testDeleteDatasetVersionDataSavesAudit() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME));
+        ServiceContext ctx = getServiceContextWithoutPrincipal();
+
+        datasetService.deleteDatasetVersionData(ctx, urn, null);
+
+        PagedResult<AuditEvent> audits = auditService.findAuditEventsByCondition(ctx, new ArrayList<ConditionalCriteria>(), PagingParameter.rowAccess(0, Integer.MAX_VALUE, true));
+        assertEquals(1, audits.getValues().size());
+        assertEquals(urn, audits.getValues().get(0).getResourceUrn());
+        assertEquals(ctx.getUserId(), audits.getValues().get(0).getPrincipal());
+        assertNotNull(audits.getValues().get(0).getEventDate());
+    }
+
+    @Test
+    @MetamacMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME)
+    public void testDeleteDatasetVersionDataErrorDoesNotSaveAudit() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_61_PUBLISHED_INITIAL_VERSION_NAME));
+        ServiceContext ctx = getServiceContextWithoutPrincipal();
+
+        try {
+            datasetService.deleteDatasetVersionData(ctx, urn, null);
+            fail("The data of the last version can not be deleted");
+        } catch (MetamacException e) {
+            // expected
+        }
+
+        PagedResult<AuditEvent> audits = auditService.findAuditEventsByCondition(ctx, new ArrayList<ConditionalCriteria>(), PagingParameter.rowAccess(0, Integer.MAX_VALUE, true));
+        assertEquals(0, audits.getValues().size());
     }
 
     @Test
     public void testDeleteDatasetVersionDataUrnRequired() throws Exception {
         expectedMetamacException(new MetamacException(ServiceExceptionType.PARAMETER_REQUIRED, ServiceExceptionParameters.DATASET_VERSION_URN));
-        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), null);
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), null, null);
     }
 
     @Test

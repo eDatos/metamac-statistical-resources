@@ -91,6 +91,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersio
 import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersionUtils;
 import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersioningCopyUtils;
 import org.siemac.metamac.statistical.resources.core.dto.BasicVersionableStatisticalResourceDto;
+import org.siemac.metamac.statistical.resources.core.enume.audit.domain.AuditEventTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.DataSourceTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.NextVersionTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
@@ -790,8 +791,8 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
     }
 
     @Override
-    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn) throws MetamacException {
-        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn);
+    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn, InternationalString justification) throws MetamacException {
+        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn, justification);
         DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
         checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
 
@@ -805,6 +806,7 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         }
         datasetVersion.setDatasetRepositoryId(null);
         datasetVersion = getDatasetVersionRepository().save(datasetVersion);
+        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn, justification);
 
         try {
             log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
