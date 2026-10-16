@@ -337,6 +337,18 @@ public class MainPagePresenter extends Presenter<MainPagePresenter.MainPageView,
         placeManager.revealPlaceHierarchy(operationHierarchy);
     }
 
+    @Override
+    public void goToAdministration() {
+        PlaceRequest administrationPlaceRequest = new PlaceRequest(NameTokens.administrationPage);
+        if (PlaceRequestUtils.isNameTokenInPlaceHierarchy(placeManager, NameTokens.operationPage)) {
+            List<PlaceRequest> operationHierarchy = getHierarchyUntilNameToken(NameTokens.operationPage);
+            operationHierarchy.add(administrationPlaceRequest);
+            placeManager.revealPlaceHierarchy(operationHierarchy);
+        } else {
+            placeManager.revealPlace(administrationPlaceRequest);
+        }
+    }
+
     protected List<PlaceRequest> getHierarchyUntilNameToken(String nameToken) {
         List<PlaceRequest> filteredHierarchy = new ArrayList<PlaceRequest>();
         List<PlaceRequest> hierarchy = placeManager.getCurrentPlaceHierarchy();

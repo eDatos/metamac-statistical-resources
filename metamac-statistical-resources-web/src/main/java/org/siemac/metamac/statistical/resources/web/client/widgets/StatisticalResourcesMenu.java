@@ -2,8 +2,8 @@ package org.siemac.metamac.statistical.resources.web.client.widgets;
 
 import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getConstants;
 
+import org.siemac.metamac.statistical.resources.web.client.dataset.utils.DatasetClientSecurityUtils;
 import org.siemac.metamac.statistical.resources.web.client.enums.StatisticalResourcesToolStripButtonEnum;
-import org.siemac.metamac.statistical.resources.web.client.enums.StatisticalResourcesToolStripLayoutEnum;
 import org.siemac.metamac.statistical.resources.web.client.view.handlers.MainPageUiHandlers;
 import org.siemac.metamac.web.common.client.widgets.RadioToolStripButton;
 
@@ -18,6 +18,7 @@ public class StatisticalResourcesMenu extends ToolStrip {
     private RadioToolStripButton publicationsButton;
     private RadioToolStripButton queriesButton;
     private RadioToolStripButton multidatasetsButton;
+    private RadioToolStripButton administrationButton;
 
     private MainPageUiHandlers   uiHandlers;
 
@@ -76,6 +77,21 @@ public class StatisticalResourcesMenu extends ToolStrip {
             }
         });
         addButton(multidatasetsButton);
+
+        // ADMINISTRATION
+
+        administrationButton = new RadioToolStripButton(getConstants().administration());
+        administrationButton.setID(StatisticalResourcesToolStripButtonEnum.ADMINISTRATION.getValue());
+        administrationButton.addClickHandler(new ClickHandler() {
+
+            @Override
+            public void onClick(ClickEvent event) {
+                getUiHandlers().goToAdministration();
+            }
+        });
+        if (DatasetClientSecurityUtils.canAccessAdministration()) {
+            addButton(administrationButton);
+        }
     }
 
     public void setUiHandlers(MainPageUiHandlers uiHandlers) {
@@ -101,6 +117,9 @@ public class StatisticalResourcesMenu extends ToolStrip {
             case MULTIDATASETS:
                 multidatasetsButton.select();
                 break;
+            case ADMINISTRATION:
+                administrationButton.select();
+                break;
         }
     }
 
@@ -109,5 +128,6 @@ public class StatisticalResourcesMenu extends ToolStrip {
         publicationsButton.deselect();
         queriesButton.deselect();
         multidatasetsButton.deselect();
+        administrationButton.deselect();
     }
 }
