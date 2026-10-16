@@ -1,5 +1,7 @@
 package org.siemac.metamac.statistical.resources.web.shared.task;
 
+import org.siemac.metamac.core.common.dto.InternationalStringDto;
+
 import com.gwtplatform.dispatch.annotation.GenDispatch;
 import com.gwtplatform.dispatch.annotation.In;
 
@@ -7,5 +9,8 @@ import com.gwtplatform.dispatch.annotation.In;
 public class DeleteDatasetVersionData {
 
     @In(1)
-    String datasetVersionUrn;
+    String                datasetVersionUrn;
+
+    @In(2)
+    InternationalStringDto justification;
 }
