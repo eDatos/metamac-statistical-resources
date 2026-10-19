@@ -22,8 +22,8 @@ import com.smartgwt.client.widgets.layout.VLayout;
 public class DeleteDatasetVersionDataWindow extends Window {
 
     private static final int    WINDOW_WIDTH        = 600;
-    private static final int    URN_WIDTH           = 350;
-    private static final int    JUSTIFICATION_WIDTH = 520;
+    private static final int    TITLE_WIDTH         = 190;
+    private static final int    FIELD_WIDTH         = 380;
     private static final String FIELD_URN           = "dataset-version-urn-delete-data";
     private static final String FIELD_JUSTIFICATION = "justification-delete-data";
     private static final String FIELD_ACCEPT        = "accept-delete-data";
@@ -65,17 +65,19 @@ public class DeleteDatasetVersionDataWindow extends Window {
         label.setMargin(10);
 
         RequiredTextItem urnItem = new RequiredTextItem(FIELD_URN, getConstants().deleteDatasetVersionDataUrn());
-        urnItem.setWidth(URN_WIDTH);
+        urnItem.setWidth(404);
 
         MultiLanguageRichTextEditorItem justificationItem = new MultiLanguageRichTextEditorItem(FIELD_JUSTIFICATION, getConstants().deleteDatasetVersionDataJustification());
-        justificationItem.setTitleColSpan(2);
-        justificationItem.setWidth(JUSTIFICATION_WIDTH);
+        justificationItem.setWidth(FIELD_WIDTH);
 
         CustomButtonItem acceptItem = new CustomButtonItem(FIELD_ACCEPT, MetamacWebCommon.getConstants().accept());
+        acceptItem.setColSpan(2);
 
         form = new CustomDynamicForm();
         form.setWidth100();
         form.setMargin(5);
+        form.setNumCols(2);
+        form.setColWidths(TITLE_WIDTH, "*");
         form.setFields(urnItem, justificationItem, acceptItem);
 
         VLayout layout = new VLayout();
