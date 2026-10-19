@@ -800,6 +800,11 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
             throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_VERSION, datasetVersionUrn);
         }
 
+        DatasetVersion lastPublishedVersion = getDatasetVersionRepository().retrieveLastPublishedVersion(datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
+        if (lastPublishedVersion != null && lastPublishedVersion.getSiemacMetadataStatisticalResource().getUrn().equals(datasetVersionUrn)) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_PUBLISHED_VERSION, datasetVersionUrn);
+        }
+
         String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
         if (datasetRepositoryId == null) {
             throw new MetamacException(ServiceExceptionType.DATASET_NO_DATA, datasetVersionUrn);

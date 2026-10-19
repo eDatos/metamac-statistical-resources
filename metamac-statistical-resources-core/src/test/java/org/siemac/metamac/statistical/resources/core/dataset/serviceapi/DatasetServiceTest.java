@@ -768,6 +768,15 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
     }
 
     @Test
+    @MetamacMock({DATASET_03_BASIC_WITH_2_DATASET_VERSIONS_NAME})
+    public void testDeleteDatasetVersionDataErrorLastPublishedVersion() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_03_FOR_DATASET_03_NAME));
+
+        expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_PUBLISHED_VERSION, urn));
+        datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, null);
+    }
+
+    @Test
     public void testDeleteDatasetVersionDataUrnRequired() throws Exception {
         expectedMetamacException(new MetamacException(ServiceExceptionType.PARAMETER_REQUIRED, ServiceExceptionParameters.DATASET_VERSION_URN));
         datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), null, null);
