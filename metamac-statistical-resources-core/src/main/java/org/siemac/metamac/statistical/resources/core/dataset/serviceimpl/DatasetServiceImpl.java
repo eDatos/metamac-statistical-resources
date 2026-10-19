@@ -806,7 +806,8 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         }
         datasetVersion.setDatasetRepositoryId(null);
         datasetVersion = getDatasetVersionRepository().save(datasetVersion);
-        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn, justification);
+        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn,
+                datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn(), justification);
 
         try {
             log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);

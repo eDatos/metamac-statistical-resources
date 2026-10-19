@@ -11,6 +11,7 @@ Application AuditStatisticalResourcesDto {
 		DataTransferObject AuditEventDto extends @IdentityDto {
 			- @AuditEventTypeEnum eventType;
 			String resourceUrn;
+			String statisticalOperationUrn;
 			String principal;
 			JAVADATE eventDate;
 			- @InternationalStringDto justification nullable;

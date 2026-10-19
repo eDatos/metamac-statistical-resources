@@ -1643,6 +1643,24 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
     }
 
     @Test
+    @MetamacMock({DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME})
+    public void testFindAuditEventsByConditionFilteredByOperation() throws Exception {
+        DatasetVersion datasetVersion = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME);
+        String operationUrn = datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn();
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), datasetVersion.getSiemacMetadataStatisticalResource().getUrn(), null);
+
+        assertEquals(1, countAuditEventsByOperation(operationUrn));
+        assertEquals(0, countAuditEventsByOperation(operationUrn + "-other"));
+    }
+
+    private int countAuditEventsByOperation(String operationUrn) throws MetamacException {
+        MetamacCriteria metamacCriteria = new MetamacCriteria();
+        metamacCriteria.setRestriction(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.STATISTICAL_OPERATION_URN.name(), operationUrn, OperationType.EQ));
+        setCriteriaPaginator(metamacCriteria, 0, Integer.MAX_VALUE, Boolean.TRUE);
+        return statisticalResourcesServiceFacade.findAuditEventsByCondition(getServiceContextAdministrador(), metamacCriteria).getPaginatorResult().getTotalResults().intValue();
+    }
+
+    @Test
     public void testFindAuditEventsByConditionErrorNotAdministrator() throws Exception {
         MetamacCriteria metamacCriteria = new MetamacCriteria();
         setCriteriaPaginator(metamacCriteria, 0, Integer.MAX_VALUE, Boolean.TRUE);

@@ -43,6 +43,8 @@ public class AuditEventMetamacCriteria2SculptorCriteriaMapperImpl implements Aud
             switch (propertyEnum) {
                 case AUDIT_EVENT_TYPE:
                     return new SculptorPropertyCriteria(AuditEventProperties.eventType(), propertyRestriction.getEnumValue(), propertyRestriction.getOperationType());
+                case STATISTICAL_OPERATION_URN:
+                    return new SculptorPropertyCriteria(AuditEventProperties.statisticalOperationUrn(), propertyRestriction.getStringValue(), propertyRestriction.getOperationType());
                 default:
                     throw new MetamacException(ServiceExceptionType.PARAMETER_INCORRECT, propertyRestriction.getPropertyName());
             }

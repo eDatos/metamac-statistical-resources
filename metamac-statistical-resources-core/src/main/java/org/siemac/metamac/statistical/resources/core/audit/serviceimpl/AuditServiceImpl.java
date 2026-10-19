@@ -23,12 +23,13 @@ public class AuditServiceImpl extends AuditServiceImplBase {
     private AuditServiceInvocationValidator auditServiceInvocationValidator;
 
     @Override
-    public AuditEvent createAuditEvent(ServiceContext ctx, AuditEventTypeEnum eventType, String resourceUrn, InternationalString justification) throws MetamacException {
-        auditServiceInvocationValidator.checkCreateAuditEvent(ctx, eventType, resourceUrn, justification);
+    public AuditEvent createAuditEvent(ServiceContext ctx, AuditEventTypeEnum eventType, String resourceUrn, String statisticalOperationUrn, InternationalString justification) throws MetamacException {
+        auditServiceInvocationValidator.checkCreateAuditEvent(ctx, eventType, resourceUrn, statisticalOperationUrn, justification);
 
         AuditEvent auditEvent = new AuditEvent();
         auditEvent.setEventType(eventType);
         auditEvent.setResourceUrn(resourceUrn);
+        auditEvent.setStatisticalOperationUrn(statisticalOperationUrn);
         auditEvent.setPrincipal(ctx.getUserId());
         auditEvent.setEventDate(new DateTime());
         auditEvent.setJustification(justification);

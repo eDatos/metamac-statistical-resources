@@ -13,7 +13,7 @@ import org.siemac.metamac.statistical.resources.core.utils.StatisticalResourcesV
 
 public class AuditServiceInvocationValidatorImpl {
 
-    public static void checkCreateAuditEvent(AuditEventTypeEnum eventType, String resourceUrn, InternationalString justification, List<MetamacExceptionItem> exceptions) throws MetamacException {
+    public static void checkCreateAuditEvent(AuditEventTypeEnum eventType, String resourceUrn, String statisticalOperationUrn, InternationalString justification, List<MetamacExceptionItem> exceptions) throws MetamacException {
         StatisticalResourcesValidationUtils.checkParameterRequired(eventType, ServiceExceptionParameters.AUDIT_EVENT_TYPE, exceptions);
     }
 

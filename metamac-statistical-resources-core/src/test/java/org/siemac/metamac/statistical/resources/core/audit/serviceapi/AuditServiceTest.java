@@ -32,7 +32,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuditServiceTest extends StatisticalResourcesBaseTest implements AuditServiceTestBase {
 
-    private static final String RESOURCE_URN = "urn:sdmx:org.sdmx.infomodel.datastructure.Dataset=ISTAC:TEST(001.000)";
+    private static final String RESOURCE_URN  = "urn:sdmx:org.sdmx.infomodel.datastructure.Dataset=ISTAC:TEST(001.000)";
+    private static final String OPERATION_URN = "urn:sdmx:org.sdmx.infomodel.package.Operation=ISTAC:TEST";
 
     @Autowired
     private AuditService        auditService;
@@ -42,11 +43,12 @@ public class AuditServiceTest extends StatisticalResourcesBaseTest implements Au
     public void testCreateAuditEvent() throws Exception {
         ServiceContext ctx = getServiceContextWithoutPrincipal();
 
-        AuditEvent auditEvent = auditService.createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, RESOURCE_URN, null);
+        AuditEvent auditEvent = auditService.createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, RESOURCE_URN, OPERATION_URN, null);
 
         assertNotNull(auditEvent.getId());
         assertEquals(AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, auditEvent.getEventType());
         assertEquals(RESOURCE_URN, auditEvent.getResourceUrn());
+        assertEquals(OPERATION_URN, auditEvent.getStatisticalOperationUrn());
         assertEquals(ctx.getUserId(), auditEvent.getPrincipal());
         assertNotNull(auditEvent.getEventDate());
         assertNull(auditEvent.getJustification());
@@ -55,14 +57,14 @@ public class AuditServiceTest extends StatisticalResourcesBaseTest implements Au
     @Test
     public void testCreateAuditEventErrorEventTypeRequired() throws Exception {
         expectedMetamacException(new MetamacException(ServiceExceptionType.PARAMETER_REQUIRED, ServiceExceptionParameters.AUDIT_EVENT_TYPE));
-        auditService.createAuditEvent(getServiceContextWithoutPrincipal(), null, RESOURCE_URN, null);
+        auditService.createAuditEvent(getServiceContextWithoutPrincipal(), null, RESOURCE_URN, OPERATION_URN, null);
     }
 
     @Override
     @Test
     public void testFindAuditEventsByCondition() throws Exception {
         ServiceContext ctx = getServiceContextWithoutPrincipal();
-        auditService.createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, RESOURCE_URN, null);
+        auditService.createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, RESOURCE_URN, OPERATION_URN, null);
 
         PagedResult<AuditEvent> auditEvents = auditService.findAuditEventsByCondition(ctx, new ArrayList<ConditionalCriteria>(), PagingParameter.rowAccess(0, Integer.MAX_VALUE, true));
 

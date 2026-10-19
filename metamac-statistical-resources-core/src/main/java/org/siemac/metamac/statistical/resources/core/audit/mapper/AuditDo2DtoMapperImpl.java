@@ -18,6 +18,7 @@ public class AuditDo2DtoMapperImpl extends BaseDo2DtoMapperImpl implements Audit
         target.setVersion(source.getVersion());
         target.setEventType(source.getEventType());
         target.setResourceUrn(source.getResourceUrn());
+        target.setStatisticalOperationUrn(source.getStatisticalOperationUrn());
         target.setPrincipal(source.getPrincipal());
         target.setEventDate(source.getEventDate().toDate());
         target.setJustification(internationalStringDoToDto(source.getJustification()));

@@ -19,7 +19,7 @@ Application AuditStatisticalResources {
 			> @AuditEventRepository
 
 			"Creates an audit event. The user and the date are taken from the service context"
-			@AuditEvent createAuditEvent(@AuditEventTypeEnum eventType, String resourceUrn, @InternationalString justification) throws MetamacException;
+			@AuditEvent createAuditEvent(@AuditEventTypeEnum eventType, String resourceUrn, String statisticalOperationUrn, @InternationalString justification) throws MetamacException;
 			"Finds the audit events by criteria"
 			PagedResult<@AuditEvent> findAuditEventsByCondition(List<ConditionalCriteria> conditions, PagingParameter pagingParameter) throws MetamacException;
 		}
@@ -39,6 +39,7 @@ Application AuditStatisticalResources {
 
 			- @AuditEventTypeEnum eventType not nullable;
 			String resourceUrn length="4000" nullable;
+			String statisticalOperationUrn length="4000" nullable;
 			String principal not nullable;
 			DateTimeTZ eventDate not nullable;
 			- @InternationalString justification cascade="all" fetch="lazy" databaseColumn="JUSTIFICATION_FK" nullable;

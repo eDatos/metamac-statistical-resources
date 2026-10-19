@@ -736,6 +736,7 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
     @Test
     @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
     public void testDeleteDatasetVersionDataSavesAudit() throws Exception {
+        String operationUrn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME).getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn();
         String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME));
         ServiceContext ctx = getServiceContextWithoutPrincipal();
 
@@ -744,6 +745,7 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         PagedResult<AuditEvent> audits = auditService.findAuditEventsByCondition(ctx, new ArrayList<ConditionalCriteria>(), PagingParameter.rowAccess(0, Integer.MAX_VALUE, true));
         assertEquals(1, audits.getValues().size());
         assertEquals(urn, audits.getValues().get(0).getResourceUrn());
+        assertEquals(operationUrn, audits.getValues().get(0).getStatisticalOperationUrn());
         assertEquals(ctx.getUserId(), audits.getValues().get(0).getPrincipal());
         assertNotNull(audits.getValues().get(0).getEventDate());
     }
