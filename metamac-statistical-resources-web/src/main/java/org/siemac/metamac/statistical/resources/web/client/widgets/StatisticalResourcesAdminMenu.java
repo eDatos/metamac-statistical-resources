@@ -62,20 +62,6 @@ public class StatisticalResourcesAdminMenu extends ToolStrip {
             addButton(reloadKafkaTopicsButton);
         }
 
-        CustomToolStripButton administrationButton = new CustomToolStripButton(getConstants().administration());
-        administrationButton.setID(StatisticalResourcesToolStripAdminManagementButtonEnum.ADMINISTRATION.getValue());
-        administrationButton.addClickHandler(new ClickHandler() {
-
-            @Override
-            public void onClick(ClickEvent event) {
-                getUiHandlers().goToAdministration();
-            }
-        });
-
-        if (DatasetClientSecurityUtils.canAccessAdministration()) {
-            addButton(administrationButton);
-        }
-
     }
 
     private void createCacheUpdateOptionsWindow() {

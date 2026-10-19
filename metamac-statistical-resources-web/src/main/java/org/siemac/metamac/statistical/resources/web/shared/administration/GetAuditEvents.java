@@ -21,6 +21,9 @@ public class GetAuditEvents {
     @In(3)
     AuditEventTypeEnum        eventType;
 
+    @In(4)
+    String                    statisticalOperationUrn;
+
     @Out(1)
     List<AuditEventDto> auditEventDtos;
 

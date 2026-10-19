@@ -37,6 +37,7 @@ public class GetAuditEventsActionHandler extends SecurityActionHandler<GetAuditE
 
         MetamacCriteriaConjunctionRestriction restriction = new MetamacCriteriaConjunctionRestriction();
         restriction.getRestrictions().add(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.AUDIT_EVENT_TYPE.name(), action.getEventType(), OperationType.EQ));
+        restriction.getRestrictions().add(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.STATISTICAL_OPERATION_URN.name(), action.getStatisticalOperationUrn(), OperationType.EQ));
         criteria.setRestriction(restriction);
 
         criteria.setPaginator(new MetamacCriteriaPaginator());
