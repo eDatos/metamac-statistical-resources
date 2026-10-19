@@ -1,7 +1,7 @@
 -- --------------------------------------------------------------------------------------------------
 -- EDATOS-5969 - Eliminar los datos de una version de dataset
 --
--- Crea la tabla generica de eventos de auditoria (tipo de evento, recurso afectado, usuario, fecha
+-- Crea la tabla generica de eventos de auditoria (tipo de evento, recurso afectado, operacion, usuario, fecha
 -- y justificacion opcional). El primer tipo de evento es DATASET_VERSION_DATA_DELETED (borrado de los
 -- datos de una version).
 -- --------------------------------------------------------------------------------------------------
@@ -12,6 +12,7 @@ CREATE TABLE TB_AUDIT_EVENT (
 	ID BIGINT NOT NULL,
 	EVENT_TYPE VARCHAR(255) NOT NULL,
 	RESOURCE_URN VARCHAR(4000),
+	STATISTICAL_OPERATION_URN VARCHAR(4000),
 	PRINCIPAL VARCHAR(255) NOT NULL,
 	EVENT_DATE_TZ VARCHAR(50) NOT NULL,
 	EVENT_DATE TIMESTAMP NOT NULL,
