@@ -121,7 +121,7 @@ Application FacadeStatisticalResources {
             "Deletes dataset"
             deleteDatasetVersion(String urn) throws MetamacException;
             "Deletes only the data of a dataset version (administration)"
-            void deleteDatasetVersionData(String urn, @InternationalStringDto justification) throws MetamacException;
+            void deleteDatasetVersionData(String urn, String statisticalOperationUrn, @InternationalStringDto justification) throws MetamacException;
             "Finds the audit events by criteria (administration)"
             MetamacCriteriaResult<@AuditEventDto> findAuditEventsByCondition(MetamacCriteria criteria) throws MetamacException;
             "Finds datasets by criteria"

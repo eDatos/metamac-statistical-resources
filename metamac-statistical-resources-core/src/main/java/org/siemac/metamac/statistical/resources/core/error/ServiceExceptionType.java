@@ -36,6 +36,8 @@ public class ServiceExceptionType extends CommonServiceExceptionType {
             "exception.resources.dataset_version.cant_delete_data_last_version");
     public static final CommonServiceExceptionType DATASET_VERSION_CANT_DELETE_DATA_LAST_PUBLISHED_VERSION                                             = create(
             "exception.resources.dataset_version.cant_delete_data_last_published_version");
+    public static final CommonServiceExceptionType DATASET_VERSION_NOT_IN_STATISTICAL_OPERATION                                                        = create(
+            "exception.resources.dataset_version.not_in_statistical_operation");
     public static final CommonServiceExceptionType DATASET_VERSION_VALIDATE_ATTRIBUTES_ERROR                                                           = create(
             "exception.resources.dataset_version.validate_attributes_error");
     public static final CommonServiceExceptionType DATASET_VERSION_IS_PART_OF_OTHER_RESOURCES                                                          = create(

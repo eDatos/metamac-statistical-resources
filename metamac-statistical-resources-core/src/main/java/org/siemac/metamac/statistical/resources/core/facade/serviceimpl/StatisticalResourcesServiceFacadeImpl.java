@@ -868,13 +868,13 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
     }
 
     @Override
-    public void deleteDatasetVersionData(ServiceContext ctx, String urn, InternationalStringDto justification) throws MetamacException {
+    public void deleteDatasetVersionData(ServiceContext ctx, String urn, String statisticalOperationUrn, InternationalStringDto justification) throws MetamacException {
         // Security
         DatasetsSecurityUtils.canDeleteDatasetVersionData(ctx);
 
         // Delete data (metadata is kept)
         InternationalString justificationDo = commonDto2DoMapper.internationalStringDtoToDo(justification, null, ServiceExceptionParameters.AUDIT_EVENT_JUSTIFICATION);
-        DatasetVersion datasetVersion = getDatasetService().deleteDatasetVersionData(ctx, urn, justificationDo);
+        DatasetVersion datasetVersion = getDatasetService().deleteDatasetVersionData(ctx, urn, statisticalOperationUrn, justificationDo);
 
         // Notify the change to the stream messaging service (like Apache Kafka), as in any other published version change. External users are not notified
         if (ProcStatusEnum.PUBLISHED.equals(datasetVersion.getSiemacMetadataStatisticalResource().getProcStatus())) {

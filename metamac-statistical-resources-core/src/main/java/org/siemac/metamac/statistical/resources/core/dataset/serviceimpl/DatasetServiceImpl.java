@@ -791,9 +791,12 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
     }
 
     @Override
-    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn, InternationalString justification) throws MetamacException {
-        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn, justification);
+    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn, String statisticalOperationUrn, InternationalString justification) throws MetamacException {
+        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn, statisticalOperationUrn, justification);
         DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
+        if (!statisticalOperationUrn.equals(datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn())) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_NOT_IN_STATISTICAL_OPERATION, datasetVersionUrn, statisticalOperationUrn);
+        }
         checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
 
         if (getDatasetVersionRepository().isLastVersion(datasetVersionUrn)) {
@@ -811,8 +814,7 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         }
         datasetVersion.setDatasetRepositoryId(null);
         datasetVersion = getDatasetVersionRepository().save(datasetVersion);
-        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn,
-                datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn(), justification);
+        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn, statisticalOperationUrn, justification);
 
         try {
             log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);

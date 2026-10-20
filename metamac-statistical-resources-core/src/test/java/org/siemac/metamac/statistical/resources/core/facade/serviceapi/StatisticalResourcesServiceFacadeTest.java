@@ -6,7 +6,6 @@ import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.siemac.metamac.common.test.utils.MetamacAsserts.assertEqualsDate;
 import static org.siemac.metamac.common.test.utils.MetamacAsserts.assertEqualsDay;
 import static org.siemac.metamac.common.test.utils.MetamacAsserts.assertEqualsInternationalStringDto;
 import static org.siemac.metamac.common.test.utils.MetamacAsserts.assertEqualsMetamacExceptionItem;
@@ -30,7 +29,6 @@ import static org.siemac.metamac.statistical.resources.core.utils.asserts.Public
 import static org.siemac.metamac.statistical.resources.core.utils.asserts.PublicationsAsserts.assertEqualsPublicationVersionBase;
 import static org.siemac.metamac.statistical.resources.core.utils.asserts.PublicationsAsserts.assertEqualsPublicationVersionStructure;
 import static org.siemac.metamac.statistical.resources.core.utils.asserts.QueryAsserts.assertEqualsQuery;
-import static org.siemac.metamac.statistical.resources.core.utils.asserts.QueryAsserts.assertEqualsQuerySelection;
 import static org.siemac.metamac.statistical.resources.core.utils.asserts.QueryAsserts.assertEqualsQueryVersion;
 import static org.siemac.metamac.statistical.resources.core.utils.asserts.QueryAsserts.assertEqualsQueryVersionDoAndDtoCollection;
 import static org.siemac.metamac.statistical.resources.core.utils.mocks.factories.CategorisationMockFactory.CATEGORISATION_01_DATASET_VERSION_01_NAME;
@@ -1602,7 +1600,7 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
     public void testDeleteDatasetVersionData() throws Exception {
         String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME).getSiemacMetadataStatisticalResource().getUrn();
         assertNotNull(datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId());
-        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, null);
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, getStatisticalOperationUrn(urn), null);
         DatasetVersionDto datasetVersionDto = statisticalResourcesServiceFacade.retrieveDatasetVersionByUrn(getServiceContextAdministrador(), urn);
         assertEquals(ProcStatusEnum.PUBLISHED, datasetVersionDto.getProcStatus());
         assertNull(datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId());
@@ -1614,7 +1612,7 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
         String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_14_OPER_03_CODE_01_PUBLISHED_NAME).getSiemacMetadataStatisticalResource().getUrn();
 
         try {
-            statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextTecnicoProduccion(), urn, null);
+            statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextTecnicoProduccion(), urn, getStatisticalOperationUrn(urn), null);
             fail("Only administrators can delete the data of a dataset version");
         } catch (MetamacException e) {
             // expected
@@ -1627,7 +1625,7 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
     @MetamacMock({DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME})
     public void testFindAuditEventsByCondition() throws Exception {
         String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME).getSiemacMetadataStatisticalResource().getUrn();
-        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, StatisticalResourcesDtoMocks.mockInternationalStringDto("es", "Justificacion"));
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, getStatisticalOperationUrn(urn), StatisticalResourcesDtoMocks.mockInternationalStringDto("es", "Justificacion"));
 
         MetamacCriteria metamacCriteria = new MetamacCriteria();
         addOrderToCriteria(metamacCriteria, StatisticalResourcesCriteriaOrderEnum.EVENT_DATE, OrderTypeEnum.DESC);
@@ -1647,7 +1645,7 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
     public void testFindAuditEventsByConditionFilteredByOperation() throws Exception {
         DatasetVersion datasetVersion = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME);
         String operationUrn = datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn();
-        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), datasetVersion.getSiemacMetadataStatisticalResource().getUrn(), null);
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), datasetVersion.getSiemacMetadataStatisticalResource().getUrn(), operationUrn, null);
 
         assertEquals(1, countAuditEventsByOperation(operationUrn));
         assertEquals(0, countAuditEventsByOperation(operationUrn + "-other"));
@@ -1658,6 +1656,20 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
         metamacCriteria.setRestriction(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.STATISTICAL_OPERATION_URN.name(), operationUrn, OperationType.EQ));
         setCriteriaPaginator(metamacCriteria, 0, Integer.MAX_VALUE, Boolean.TRUE);
         return statisticalResourcesServiceFacade.findAuditEventsByCondition(getServiceContextAdministrador(), metamacCriteria).getPaginatorResult().getTotalResults().intValue();
+    }
+
+    @Test
+    @MetamacMock({DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME})
+    public void testDeleteDatasetVersionDataErrorOtherStatisticalOperation() throws Exception {
+        String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME).getSiemacMetadataStatisticalResource().getUrn();
+        String otherOperationUrn = getStatisticalOperationUrn(urn) + "-other";
+
+        expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_VERSION_NOT_IN_STATISTICAL_OPERATION, urn, otherOperationUrn));
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, otherOperationUrn, null);
+    }
+
+    private String getStatisticalOperationUrn(String datasetVersionUrn) throws MetamacException {
+        return datasetVersionRepository.retrieveByUrn(datasetVersionUrn).getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn();
     }
 
     @Test
@@ -1677,10 +1689,10 @@ public class StatisticalResourcesServiceFacadeTest extends StatisticalResourcesB
     @MetamacMock({DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME})
     public void testDeleteDatasetVersionDataErrorWithoutData() throws Exception {
         String urn = datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME).getSiemacMetadataStatisticalResource().getUrn();
-        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, null);
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, getStatisticalOperationUrn(urn), null);
 
         expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
-        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, null);
+        statisticalResourcesServiceFacade.deleteDatasetVersionData(getServiceContextAdministrador(), urn, getStatisticalOperationUrn(urn), null);
     }
 
     @Override

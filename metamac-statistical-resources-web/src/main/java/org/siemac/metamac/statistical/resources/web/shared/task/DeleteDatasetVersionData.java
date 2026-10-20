@@ -13,4 +13,7 @@ public class DeleteDatasetVersionData {
 
     @In(2)
     InternationalStringDto justification;
+
+    @In(3)
+    String                statisticalOperationUrn;
 }

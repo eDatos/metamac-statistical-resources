@@ -25,7 +25,7 @@ public class DeleteDatasetVersionDataActionHandler extends SecurityActionHandler
     @Override
     public DeleteDatasetVersionDataResult executeSecurityAction(DeleteDatasetVersionDataAction action) throws ActionException {
         try {
-            statisticalResourcesServiceFacade.deleteDatasetVersionData(ServiceContextHolder.getCurrentServiceContext(), action.getDatasetVersionUrn(), action.getJustification());
+            statisticalResourcesServiceFacade.deleteDatasetVersionData(ServiceContextHolder.getCurrentServiceContext(), action.getDatasetVersionUrn(), action.getStatisticalOperationUrn(), action.getJustification());
             return new DeleteDatasetVersionDataResult();
         } catch (MetamacException e) {
             throw WebExceptionUtils.createMetamacWebException(e);
