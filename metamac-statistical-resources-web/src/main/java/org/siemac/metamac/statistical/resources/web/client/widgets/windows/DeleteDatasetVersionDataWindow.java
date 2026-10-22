@@ -7,7 +7,7 @@ import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageTextAreaItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
 
 import com.smartgwt.client.widgets.Label;
@@ -68,7 +68,7 @@ public class DeleteDatasetVersionDataWindow extends Window {
         RequiredTextItem urnItem = new RequiredTextItem(FIELD_URN, getConstants().deleteDatasetVersionDataUrn());
         urnItem.setWidth(FIELD_WIDTH + TRANSLATION_ICON_WIDTH);
 
-        MultiLanguageRichTextEditorItem justificationItem = new MultiLanguageRichTextEditorItem(FIELD_JUSTIFICATION, getConstants().deleteDatasetVersionDataJustification());
+        MultiLanguageTextAreaItem justificationItem = new MultiLanguageTextAreaItem(FIELD_JUSTIFICATION, getConstants().deleteDatasetVersionDataJustification());
         justificationItem.setWidth(FIELD_WIDTH);
 
         CustomButtonItem acceptItem = new CustomButtonItem(FIELD_ACCEPT, MetamacWebCommon.getConstants().accept());

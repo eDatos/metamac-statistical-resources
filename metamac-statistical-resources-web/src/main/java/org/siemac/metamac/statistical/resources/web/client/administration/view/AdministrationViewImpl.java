@@ -74,6 +74,7 @@ public class AdministrationViewImpl extends ViewWithUiHandlers<AdministrationUiH
         fieldUser.setWidth(200);
         ListGridField fieldUrn = new ListGridField(AuditEventDS.URN, getConstants().deleteDatasetVersionDataUrn());
         ListGridField fieldJustification = new ListGridField(AuditEventDS.JUSTIFICATION, getConstants().deleteDatasetVersionDataJustification());
+        fieldJustification.setEscapeHTML(true);
         auditList.getListGrid().setFields(fieldDate, fieldUser, fieldUrn, fieldJustification);
 
         VLayout listPanel = new VLayout();
