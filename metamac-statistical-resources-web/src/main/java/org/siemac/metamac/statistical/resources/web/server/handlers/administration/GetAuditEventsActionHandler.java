@@ -11,6 +11,7 @@ import org.siemac.metamac.statistical.resources.core.common.criteria.enums.Stati
 import org.siemac.metamac.statistical.resources.core.dto.audit.AuditEventDto;
 import org.siemac.metamac.statistical.resources.core.facade.serviceapi.StatisticalResourcesServiceFacade;
 import org.siemac.metamac.statistical.resources.web.shared.administration.GetAuditEventsAction;
+import org.siemac.metamac.statistical.resources.web.server.utils.MetamacWebCriteriaUtils;
 import org.siemac.metamac.statistical.resources.web.shared.administration.GetAuditEventsResult;
 import org.siemac.metamac.web.common.server.ServiceContextHolder;
 import org.siemac.metamac.web.common.server.handlers.SecurityActionHandler;
@@ -39,6 +40,7 @@ public class GetAuditEventsActionHandler extends SecurityActionHandler<GetAuditE
         restriction.getRestrictions().add(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.AUDIT_EVENT_TYPE.name(), action.getEventType(), OperationType.EQ));
         restriction.getRestrictions().add(new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.STATISTICAL_OPERATION_URN.name(), action.getStatisticalOperationUrn(), OperationType.EQ));
         criteria.setRestriction(restriction);
+        criteria.getOrdersBy().add(MetamacWebCriteriaUtils.buildMetamacCriteriaEventDateOrder());
 
         criteria.setPaginator(new MetamacCriteriaPaginator());
         criteria.getPaginator().setFirstResult(action.getFirstResult());
