@@ -5,6 +5,7 @@ import static org.mockito.Mockito.reset;
 import java.io.InputStream;
 
 import javax.ws.rs.core.Response;
+import javax.ws.rs.core.Response.Status;
 import javax.xml.bind.JAXBElement;
 
 import org.apache.cxf.jaxrs.client.WebClient;
@@ -12,12 +13,40 @@ import org.junit.Test;
 import org.sdmx.resources.sdmxml.schemas.v2_1.structure.CategorisationsType;
 import org.sdmx.resources.sdmxml.schemas.v2_1.structure.DataflowsType;
 import org.siemac.metamac.statistical.resources.core.dataset.serviceapi.DatasetService;
+import org.siemac.metamac.statistical.resources.core.utils.mocks.factories.StatisticalResourcesMockFactory;
 
 import com.arte.statistic.parser.sdmx.v2_1.domain.TypeSDMXDataMessageEnum;
 
 import es.gobcan.istac.edatos.dataset.repository.service.DatasetRepositoriesServiceFacade;
 
 public class SdmxRestExternalFacadeV10DataTest extends SdmxRestExternalFacadeV21BaseTest {
+
+    @Test
+    public void testDataVersionWithoutDataNotFound() throws Exception {
+        mockFindDatasetVersionsByCondition(mockDatasetVersionOfFlow("ECB", "ECB_EXR_RG", "2.0", false));
+
+        WebClient create = WebClient.create(baseApi + "/data/ECB,ECB_EXR_RG,2.0?dimensionAtObservation=AllDimensions");
+        create.accept(TypeSDMXDataMessageEnum.SPECIFIC_2_1.getValue());
+        incrementRequestTimeOut(create);
+        Response findData = create.get();
+
+        assertEquals(Status.NOT_FOUND.getStatusCode(), findData.getStatus());
+    }
+
+    @Test
+    public void testDataAllVersionsIgnoresVersionWithoutData() throws Exception {
+        mockFindDatasetVersionsByCondition(mockDatasetVersionOfFlow("ECB", "ECB_EXR_RG", StatisticalResourcesMockFactory.INIT_VERSION, true),
+                mockDatasetVersionOfFlow("ECB", "ECB_EXR_RG", "2.0", false));
+
+        WebClient create = WebClient.create(baseApi + "/data/ECB,ECB_EXR_RG,ALL?dimensionAtObservation=AllDimensions");
+        create.accept(TypeSDMXDataMessageEnum.SPECIFIC_2_1.getValue());
+        incrementRequestTimeOut(create);
+        Response findData = create.get();
+
+        InputStream responseExpected = SdmxRestExternalFacadeV10DataTest.class.getResourceAsStream("/responses/data/structured/FLAT_ECB_EXR_RG.xml");
+        assertEquals(200, findData.getStatus());
+        assertInputStream(responseExpected, (InputStream) findData.getEntity(), false);
+    }
 
     /**************************************************************************
      * XS_ECB_EXR_RG
