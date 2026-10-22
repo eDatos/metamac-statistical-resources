@@ -136,6 +136,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.domain.DatasetVersi
 import org.siemac.metamac.statistical.resources.core.dataset.domain.Datasource;
 import org.siemac.metamac.statistical.resources.core.dataset.domain.DimensionRepresentationMapping;
 import org.siemac.metamac.statistical.resources.core.dataset.domain.StatisticOfficiality;
+import org.siemac.metamac.statistical.resources.core.dataset.serviceimpl.DatasetServiceImpl;
 import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersionUtils;
 import org.siemac.metamac.statistical.resources.core.dto.BasicVersionableStatisticalResourceDto;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.DataSourceTypeEnum;
@@ -167,6 +168,8 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.transaction.TransactionConfiguration;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import es.gobcan.istac.edatos.dataset.repository.dto.GranularityAttributeInstanceDto;
 import es.gobcan.istac.edatos.dataset.repository.service.DatasetRepositoriesServiceFacade;
@@ -707,7 +710,10 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
         String urn = getResourceUrn(datasetVersion);
         String datasetRepositoryId = datasetVersionRepository.retrieveByUrn(urn).getDatasetRepositoryId();
         assertNotNull(datasetRepositoryId);
+        Mockito.reset(datasetRepositoriesServiceFacade);
         DatasetVersion updated = datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, getStatisticalOperationUrn(urn), null);
+        Mockito.verify(datasetRepositoriesServiceFacade, Mockito.never()).deleteDatasetRepository(anyString());
+        simulateDatasetServiceCommit();
         Mockito.verify(datasetRepositoriesServiceFacade).deleteDatasetRepository(datasetRepositoryId);
         assertNull(updated.getDatasetRepositoryId());
         DatasetVersion retrieved = datasetService.retrieveDatasetVersionByUrn(getServiceContextWithoutPrincipal(), urn);
@@ -724,6 +730,31 @@ public class DatasetServiceTest extends StatisticalResourcesBaseTest implements 
 
         expectedMetamacException(new MetamacException(ServiceExceptionType.DATASET_NO_DATA, urn));
         datasetService.deleteDatasetVersionData(getServiceContextWithoutPrincipal(), urn, getStatisticalOperationUrn(urn), null);
+    }
+
+    @Test
+    @MetamacMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME)
+    public void testDeleteDatasetVersionDataRepositoryErrorAfterCommit() throws Exception {
+        String urn = getResourceUrn(datasetVersionMockFactory.retrieveMock(DATASET_VERSION_22_V1_PUBLISHED_FOR_DATASET_05_NAME));
+        ServiceContext ctx = getServiceContextWithoutPrincipal();
+        Mockito.reset(datasetRepositoriesServiceFacade);
+        Mockito.doThrow(new ApplicationException("ERROR", "Error deleting the dataset repository")).when(datasetRepositoriesServiceFacade).deleteDatasetRepository(anyString());
+
+        datasetService.deleteDatasetVersionData(ctx, urn, getStatisticalOperationUrn(urn), null);
+        simulateDatasetServiceCommit();
+
+        Mockito.verify(datasetRepositoriesServiceFacade).deleteDatasetRepository(anyString());
+        assertNull(datasetService.retrieveDatasetVersionByUrn(ctx, urn).getDatasetRepositoryId());
+        PagedResult<AuditEvent> audits = auditService.findAuditEventsByCondition(ctx, new ArrayList<ConditionalCriteria>(), PagingParameter.rowAccess(0, Integer.MAX_VALUE, true));
+        assertEquals(1, audits.getValues().size());
+    }
+
+    private void simulateDatasetServiceCommit() {
+        for (TransactionSynchronization synchronization : TransactionSynchronizationManager.getSynchronizations()) {
+            if (DatasetServiceImpl.class.equals(synchronization.getClass().getEnclosingClass())) {
+                synchronization.afterCommit();
+            }
+        }
     }
 
     @Test

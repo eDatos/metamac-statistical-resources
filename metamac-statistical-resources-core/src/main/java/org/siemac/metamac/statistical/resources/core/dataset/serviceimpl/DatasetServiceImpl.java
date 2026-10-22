@@ -137,6 +137,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.TransactionStatus;
 import org.springframework.transaction.support.TransactionCallback;
+import org.springframework.transaction.support.TransactionSynchronizationAdapter;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import es.gobcan.istac.edatos.dataset.repository.domain.DatasetRepositoryExceptionCodeEnum;
@@ -791,7 +793,7 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
     }
 
     @Override
-    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, String datasetVersionUrn, String statisticalOperationUrn, InternationalString justification) throws MetamacException {
+    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, final String datasetVersionUrn, String statisticalOperationUrn, InternationalString justification) throws MetamacException {
         datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn, statisticalOperationUrn, justification);
         DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
         if (!statisticalOperationUrn.equals(datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn())) {
@@ -808,7 +810,7 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
             throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_PUBLISHED_VERSION, datasetVersionUrn);
         }
 
-        String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
+        final String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
         if (datasetRepositoryId == null) {
             throw new MetamacException(ServiceExceptionType.DATASET_NO_DATA, datasetVersionUrn);
         }
@@ -816,12 +818,18 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         datasetVersion = getDatasetVersionRepository().save(datasetVersion);
         getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn, statisticalOperationUrn, justification);
 
-        try {
-            log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
-            statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
-        } catch (ApplicationException e) {
-            throw new MetamacException(e, ServiceExceptionType.UNKNOWN, "Error removing datasetRepository " + datasetRepositoryId);
-        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronizationAdapter() {
+
+            @Override
+            public void afterCommit() {
+                try {
+                    log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
+                    statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
+                } catch (Exception e) {
+                    log.error("Dataset repository [" + datasetRepositoryId + "] could not be deleted", e);
+                }
+            }
+        });
 
         return datasetVersion;
     }
