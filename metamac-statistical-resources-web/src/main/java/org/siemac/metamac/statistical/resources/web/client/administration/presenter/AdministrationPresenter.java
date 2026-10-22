@@ -104,7 +104,7 @@ public class AdministrationPresenter extends Presenter<AdministrationPresenter.A
 
     @Override
     public void deleteDatasetVersionData(String datasetVersionUrn, InternationalStringDto justification) {
-        dispatcher.execute(new DeleteDatasetVersionDataAction(datasetVersionUrn, justification, operationUrn), new WaitingAsyncCallbackHandlingError<DeleteDatasetVersionDataResult>(this) {
+        dispatcher.execute(new DeleteDatasetVersionDataAction(datasetVersionUrn, operationUrn, justification), new WaitingAsyncCallbackHandlingError<DeleteDatasetVersionDataResult>(this) {
 
             @Override
             public void onWaitSuccess(DeleteDatasetVersionDataResult result) {

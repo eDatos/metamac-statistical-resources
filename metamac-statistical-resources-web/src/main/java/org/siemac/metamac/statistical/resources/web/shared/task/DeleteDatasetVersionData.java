@@ -12,8 +12,8 @@ public class DeleteDatasetVersionData {
     String                datasetVersionUrn;
 
     @In(2)
-    InternationalStringDto justification;
+    String                statisticalOperationUrn;
 
     @In(3)
-    String                statisticalOperationUrn;
+    InternationalStringDto justification;
 }
