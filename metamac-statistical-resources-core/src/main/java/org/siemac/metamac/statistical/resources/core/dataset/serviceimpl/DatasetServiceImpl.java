@@ -826,7 +826,7 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
                     log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
                     statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
                 } catch (Exception e) {
-                    log.error("Dataset repository [" + datasetRepositoryId + "] could not be deleted", e);
+                    log.error("Dataset repository [{}] could not be deleted", datasetRepositoryId, e);
                 }
             }
         });
