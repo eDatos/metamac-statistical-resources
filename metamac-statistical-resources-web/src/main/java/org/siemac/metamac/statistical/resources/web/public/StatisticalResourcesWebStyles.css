@@ -156,3 +156,16 @@ a:HOVER {
 .relatedDsdSearchItemCanvas {
 	margin-top: 0px;
 }
+
+.ellipsisContainer {
+	display: table;
+	table-layout: fixed;
+	width: 100%;
+}
+
+.ellipsisText {
+	display: table-cell;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

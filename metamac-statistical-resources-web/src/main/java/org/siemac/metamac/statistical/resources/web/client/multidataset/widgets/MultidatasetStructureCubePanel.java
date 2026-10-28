@@ -13,6 +13,7 @@ import org.siemac.metamac.statistical.resources.web.client.multidataset.utils.Mu
 import org.siemac.metamac.statistical.resources.web.client.multidataset.view.handlers.MultidatasetStructureTabUiHandlers;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.client.utils.SemanticIdentifiersUtils;
+import org.siemac.metamac.statistical.resources.web.client.utils.TitleLabelUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.windows.search.SearchSingleStatisticalRelatedResourcePaginatedWindow;
 import org.siemac.metamac.statistical.resources.web.shared.criteria.StatisticalResourceWebCriteria;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetsResult;
@@ -228,7 +229,7 @@ public class MultidatasetStructureCubePanel extends VLayout {
     public void setCube(MultidatasetCubeDto cube) {
         this.cube = cube;
 
-        mainFormLayout.setTitleLabelContents(cube.getIdentifier());
+        TitleLabelUtils.setTitleLabelContentsWithEllipsis(mainFormLayout, cube.getIdentifier());
         mainFormLayout.setViewMode();
 
         setCubeViewMode(cube);
