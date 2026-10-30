@@ -1255,9 +1255,14 @@ public class CommonDo2RestMapperV10Impl implements CommonDo2RestMapperV10 {
         // Measure Dimension Type
         if (DsdComponentType.MEASURE.equals(dimensionType)) {
             Concept conceptDetail = srmRestExternalFacade.retrieveConceptByUrn(source.getUrn());
+            if (conceptDetail.getVisualizerHtmlLink() != null) {
+                target.setVisualizerHtmlLink(conceptDetail.getVisualizerHtmlLink());
+            }
             if (conceptDetail.getQuantity() != null) {
                 target.setMeasureQuantity(toQuantity(conceptDetail.getQuantity(), selectedLanguages));
             }
+        } else if (source.getVisualizerHtmlLink() != null) {
+            target.setVisualizerHtmlLink(source.getVisualizerHtmlLink());
         }
 
         return target;
@@ -1459,10 +1464,15 @@ public class CommonDo2RestMapperV10Impl implements CommonDo2RestMapperV10 {
 
         if (DsdComponentType.MEASURE.equals(attributeType)) {
             Concept conceptDetail = srmRestExternalFacade.retrieveConceptByUrn(source.getUrn());
+            if (conceptDetail.getVisualizerHtmlLink() != null) {
+                target.setVisualizerHtmlLink(conceptDetail.getVisualizerHtmlLink());
+            }
             if (conceptDetail.getQuantity() != null) {
                 target.setMeasureQuantity(toQuantity(conceptDetail.getQuantity(), selectedLanguages));
             }
             setShowDecimalsPrecision(dsdProcessorResult, target, conceptDetail);
+        } else if (source.getVisualizerHtmlLink() != null) {
+            target.setVisualizerHtmlLink(source.getVisualizerHtmlLink());
         }
 
         return target;
