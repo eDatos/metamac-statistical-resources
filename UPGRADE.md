@@ -8,6 +8,12 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
+## 11.10.0 a 11.10.1-SNAPSHOT
+
+* **Atención especial IBESTAT:** Hay una petición de cambio de datos. Por tanto, hay scripts que **SÓLO se ejecutarán en IBESTAT**:
+
+- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta [etc/changes-from-release/11.10.0/db/statistical-resources/postgresql/ibestat/]
+
 ## 11.9.3 a 11.10.0
   * Para que CKAN disponga de `visualizerHtmlLink` también para los datasets ya publicados, hay que relanzar el job `ResendPublishedDatasetsKafkaMessageJob`, que reenvía el mensaje kafka de la última versión publicada de todos los datasets:
     1. Deshabilitar previamente las notificaciones a external-users, para evitar que el reenvío masivo dispare notificaciones no deseadas.
@@ -18,9 +24,6 @@
           ```
     3. Reiniciar `metamac-statistical-resources-web` para que relea la property y programe el job (se reprograma en cada arranque de la aplicación).
 
-* **Atención especial IBESTAT:** Hay una petición de cambio de datos. Por tanto, hay scripts que **SÓLO se ejecutarán en IBESTAT**:
-
-- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta [etc/changes-from-release/11.9.3/db/statistical-resources/postgresql/ibestat/]
 
 
 ## 11.9.2 a 11.9.3
