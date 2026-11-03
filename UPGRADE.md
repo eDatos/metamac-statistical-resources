@@ -20,7 +20,7 @@
 
 * **Atención especial IBESTAT:** Hay una petición de cambio de datos. Por tanto, hay scripts que **SÓLO se ejecutarán en IBESTAT**:
 
-- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta [etc/changes-from-release/11.9.2/db/statistical-resources/postgresql/ibestat/]
+- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta [etc/changes-from-release/11.9.3/db/statistical-resources/postgresql/ibestat/]
 
 
 ## 11.9.2 a 11.9.3
