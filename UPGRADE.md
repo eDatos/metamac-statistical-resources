@@ -8,6 +8,10 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
+## 11.10.0 a 11.10.1-SNAPSHOT
+* Se han realizado cambios en la base de datos PostgreSQL, por ello se proveen una serie de scripts SQL para adaptarse a la nueva versión.
+  * Ejecutar los scripts de la siguiente ruta en el esquema correspondiente por orden de fecha: [etc/changes-from-release/11.10.0/db/]
+
 ## 11.9.3 a 11.10.0
   * Para que CKAN disponga de `visualizerHtmlLink` también para los datasets ya publicados, hay que relanzar el job `ResendPublishedDatasetsKafkaMessageJob`, que reenvía el mensaje kafka de la última versión publicada de todos los datasets:
     1. Deshabilitar previamente las notificaciones a external-users, para evitar que el reenvío masivo dispare notificaciones no deseadas.
@@ -18,8 +22,6 @@
           ```
     3. Reiniciar `metamac-statistical-resources-web` para que relea la property y programe el job (se reprograma en cada arranque de la aplicación).
 
-* Se han realizado cambios en la base de datos PostgreSQL, por ello se proveen una serie de scripts SQL para adaptarse a la nueva versión.
-  * Ejecutar los scripts de la siguiente ruta en el esquema correspondiente por orden de fecha: [etc/changes-from-release/11.9.3/db/]
 
 ## 11.9.2 a 11.9.3
 * En el Gestor de Operaciones de ISTAC PRO se deben relanzar las siguientes operaciones a través de Kafka:
