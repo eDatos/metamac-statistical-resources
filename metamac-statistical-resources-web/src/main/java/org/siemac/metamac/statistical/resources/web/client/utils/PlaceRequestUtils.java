@@ -112,6 +112,10 @@ public class PlaceRequestUtils extends CommonPlaceRequestUtils {
         return new PlaceRequest(NameTokens.datasetsListPage);
     }
 
+    public static PlaceRequest buildRelativeAdministrationPlaceRequest() {
+        return new PlaceRequest(NameTokens.administrationPage);
+    }
+
     public static List<PlaceRequest> buildAbsoluteDatasetsPlaceRequest(String operationUrn) {
         List<PlaceRequest> placeRequests = buildAbsoluteOperationPlaceRequest(operationUrn);
         placeRequests.add(buildRelativeDatasetsPlaceRequest());

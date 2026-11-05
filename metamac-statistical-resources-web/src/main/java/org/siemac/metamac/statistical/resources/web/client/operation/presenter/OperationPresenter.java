@@ -122,6 +122,8 @@ public class OperationPresenter extends Presenter<OperationView, OperationProxy>
             SelectMenuButtonEvent.fire(this, StatisticalResourcesToolStripButtonEnum.QUERIES);
         } else if (PlaceRequestUtils.isNameTokenInPlaceHierarchy(placeManager, NameTokens.multidatasetsListPage)) {
             SelectMenuButtonEvent.fire(this, StatisticalResourcesToolStripButtonEnum.MULTIDATASETS);
+        } else if (PlaceRequestUtils.isNameTokenInPlaceHierarchy(placeManager, NameTokens.administrationPage)) {
+            SelectMenuButtonEvent.fire(this, StatisticalResourcesToolStripButtonEnum.ADMINISTRATION);
         } else {
             DeselectMenuButtonsEvent.fire(this);
         }

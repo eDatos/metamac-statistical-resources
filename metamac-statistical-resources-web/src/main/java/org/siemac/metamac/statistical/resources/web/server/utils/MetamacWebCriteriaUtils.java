@@ -115,6 +115,13 @@ public class MetamacWebCriteriaUtils {
         return order;
     }
 
+    public static MetamacCriteriaOrder buildMetamacCriteriaEventDateOrder() {
+        MetamacCriteriaOrder order = new MetamacCriteriaOrder();
+        order.setType(OrderTypeEnum.DESC);
+        order.setPropertyName(StatisticalResourcesCriteriaOrderEnum.EVENT_DATE.name());
+        return order;
+    }
+
     public static MetamacCriteriaRestriction buildMetamacCriteriaDatasetWithData(HasDataCriteria criteria) {
         if (BooleanUtils.isTrue(criteria.getHasData())) {
             return new MetamacCriteriaPropertyRestriction(StatisticalResourcesCriteriaPropertyEnum.DATA.name(), Boolean.TRUE, OperationType.EQ);

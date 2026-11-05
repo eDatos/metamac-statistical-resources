@@ -273,6 +273,7 @@ public class SdmxDataRestExternalFacadeV21Impl implements SdmxDataRestExternalFa
         }
 
         List<ConditionalCriteria> conditions = createDatasetVersionsConditions(agencyId, flowID, version);
+        conditions.add(ConditionalCriteriaBuilder.criteriaFor(DatasetVersion.class).withProperty(DatasetVersionProperties.datasetRepositoryId()).isNotNull().buildSingle());
         PagedResult<DatasetVersion> datasetVersions = datasetService.findDatasetVersionsByCondition(ctx, conditions, PagingParameter.noLimits());
 
         if (datasetVersions.getValues().isEmpty()) {

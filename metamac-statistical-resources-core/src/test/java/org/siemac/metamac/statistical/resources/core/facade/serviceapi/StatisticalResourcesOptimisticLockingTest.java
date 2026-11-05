@@ -1529,6 +1529,16 @@ public class StatisticalResourcesOptimisticLockingTest extends StatisticalResour
     }
 
     @Override
+    public void testDeleteDatasetVersionData() throws Exception {
+        // no optimistic locking in this operation
+    }
+
+    @Override
+    public void testFindAuditEventsByCondition() throws Exception {
+        // no optimistic locking in this operation
+    }
+
+    @Override
     public void testFindDatasetsVersionsByCondition() throws Exception {
         // no optimistic locking in this operation
     }

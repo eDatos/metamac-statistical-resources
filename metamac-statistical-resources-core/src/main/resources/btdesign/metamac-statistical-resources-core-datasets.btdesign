@@ -8,6 +8,7 @@ import "classpath:/btdesign/metamac-statistical-resources-core-datasets-enums.bt
 import "classpath:/btdesign/metamac-core-common-enum.btdesign"
 
 import "classpath:/btdesign/metamac-statistical-resources-core-caches.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-audit.btdesign"
 
 Application DatasetsStatisticalResources { 
 	basePackage=unused
@@ -27,6 +28,7 @@ Application DatasetsStatisticalResources {
 			> @AttributeValueRepository
 			> @StatisticOfficialityRepository
 			> @TaskService
+			> @AuditService
  			> @CategorisationRepository
  			> @CategorisationSequenceRepository
  			> @DimensionRepresentationMappingRepository
@@ -58,6 +60,8 @@ Application DatasetsStatisticalResources {
     		PagedResult<@DatasetVersion> findDatasetVersionsByCondition(List<ConditionalCriteria> conditions, PagingParameter pagingParameter)  throws MetamacException;
 			"Deletes dataset version. This must be last version and no published"
     		deleteDatasetVersion(String datasetVersionUrn) throws MetamacException;
+			"Deletes only the data (observations and attributes) of a dataset version"
+			@DatasetVersion deleteDatasetVersionData(String datasetVersionUrn, String statisticalOperationUrn, @InternationalString justification) throws MetamacException;
 			"Calculate table size"
 			Long calculateTableSize(@DatasetVersion resource) throws MetamacException;
 			void updateDatasetVersionInGroup(@DatasetVersion datasetVersionMetadataToChange, String datasetUrnToChange) throws MetamacException;

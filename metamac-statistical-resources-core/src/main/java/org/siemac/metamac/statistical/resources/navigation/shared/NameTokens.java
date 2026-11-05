@@ -26,6 +26,7 @@ public class NameTokens {
     public static final String multidatasetStructurePage         = "multidatasetStructure";
     public static final String queriesListPage                   = "queries";
     public static final String queryPage                         = "query";
+    public static final String administrationPage                = "administration";
 
     public static final String errorPage                         = "error";
     public static final String unauthorizedAccessPage            = "unauthorizedAccess";
