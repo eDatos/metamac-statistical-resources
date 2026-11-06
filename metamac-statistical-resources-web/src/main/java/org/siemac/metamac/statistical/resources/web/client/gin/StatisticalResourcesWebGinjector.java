@@ -1,6 +1,8 @@
 package org.siemac.metamac.statistical.resources.web.client.gin;
 
+import org.siemac.metamac.statistical.resources.web.client.AdminGatekeeper;
 import org.siemac.metamac.statistical.resources.web.client.LoggedInGatekeeper;
+import org.siemac.metamac.statistical.resources.web.client.administration.presenter.AdministrationPresenter;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetAttributesTabPresenter;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetCategorisationsTabPresenter;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetConstraintsTabPresenter;
@@ -39,9 +41,13 @@ public interface StatisticalResourcesWebGinjector extends MetamacWebGinjector {
 
     LoggedInGatekeeper getLoggedInGatekeeper();
 
+    AdminGatekeeper getAdminGatekeeper();
+
     Provider<MainPagePresenter> getMainPagePresenter();
 
     AsyncProvider<OperationListPresenter> getOperationListPresenter();
+
+    AsyncProvider<AdministrationPresenter> getAdministrationPresenter();
     AsyncProvider<OperationResourcesPresenter> getOperationResourcesPresenter();
     AsyncProvider<OperationPresenter> getOperationPresenter();
     AsyncProvider<DatasetListPresenter> getDatasetListPresenter();

@@ -21,6 +21,8 @@ public interface MainPageUiHandlers extends UiHandlers {
 
     void goToMultidatasets();
 
+    void goToAdministration();
+
     void openHelpUrl();
 
     void updateGeographicCoverageVariableElementsCache(List<StatisticalResourceTypeEnum> resourcesToUpdate, List<StatisticalResourceTypeEnum> externalResourcesToUpdate);

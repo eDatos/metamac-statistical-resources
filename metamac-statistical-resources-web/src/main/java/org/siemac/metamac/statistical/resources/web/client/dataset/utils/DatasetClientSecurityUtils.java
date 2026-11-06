@@ -262,6 +262,10 @@ public class DatasetClientSecurityUtils extends LifecycleClientSecurityUtils {
         return SharedDatasetsSecurityUtils.canResendAllKafkaMessages(getMetamacPrincipal());
     }
 
+    public static boolean canAccessAdministration() {
+        return SharedDatasetsSecurityUtils.canAccessAdministration(getMetamacPrincipal());
+    }
+
     public static boolean canUpdateGeographicCoverageVariableElementsCache(DatasetVersionDto dto) {
         if (!isPublished(dto.getProcStatus())) {
             return false;

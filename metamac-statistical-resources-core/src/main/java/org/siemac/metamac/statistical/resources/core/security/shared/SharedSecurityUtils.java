@@ -195,4 +195,12 @@ public class SharedSecurityUtils {
     public static boolean canResendAllKafkaMessages(MetamacPrincipal metamacPrincipal) {
         return isAdministrador(metamacPrincipal);
     }
+
+    public static boolean canDeleteDatasetVersionData(MetamacPrincipal metamacPrincipal) {
+        return isAdministrador(metamacPrincipal);
+    }
+
+    public static boolean canAccessAdministration(MetamacPrincipal metamacPrincipal) {
+        return isAdministrador(metamacPrincipal);
+    }
 }
