@@ -313,11 +313,11 @@ public class ManipulateCsvDataServiceImpl implements ManipulateCsvDataService {
 
         if (isTextFormatAttributeMultilingual(dsdAttribute)) {
             if (attributeInstance != null) {
-                temporalAttributeValues.setInternationalStringValue(InternationalStringUtils.copy(attributeInstance.getValue(), true));
+                temporalAttributeValues.setInternationalStringValue(InternationalStringUtils.copy(attributeInstance.getValue(), false));
             }
             temporalAttributeValues.setMultilingualValue(true);
         } else {
-            String value = toAttributeInstanceValueToData(attributeInstance);
+            String value = toAttributeInstanceValue(attributeInstance);
             List<String> values = new ArrayList<>();
             values.add(value);
             temporalAttributeValues.setValues(values);
@@ -480,7 +480,7 @@ public class ManipulateCsvDataServiceImpl implements ManipulateCsvDataService {
             return EMPTY;
         }
 
-        return toAttributeInstanceValueToData(attributeInstances.get(0));
+        return toAttributeInstanceValue(attributeInstances.get(0));
     }
 
     /**
@@ -515,23 +515,19 @@ public class ManipulateCsvDataServiceImpl implements ManipulateCsvDataService {
         return false;
     }
 
-    /**
-     * Retrieves attribute instance value in locale of dataset-repository. NOTE: This value will be escaped to not contain separator in DATA
-     */
-    private String toAttributeInstanceValueToData(AttributeInstanceBasicDto attributeDto) {
-        String attributeValue = attributeDto.getValue().getLocalisedLabel(StatisticalResourcesConstants.DEFAULT_DATA_REPOSITORY_LOCALE); // all attributes has only one locale
-        return AttributesUtils.escapeValueToData(attributeValue);
+    private String toAttributeInstanceValue(AttributeInstanceBasicDto attributeDto) {
+        return attributeDto.getValue().getLocalisedLabel(StatisticalResourcesConstants.DEFAULT_DATA_REPOSITORY_LOCALE); // all attributes has only one locale
     }
 
     private TemporalAttributeValues prepareTemporalValuesForGranularity(DsdAttribute dsdAttribute, GranularityAttributeInstanceDto granularityInstance) {
         TemporalAttributeValues temporalAttributeValues = new TemporalAttributeValues();
         if (isTextFormatAttributeMultilingual(dsdAttribute)) {
             if (granularityInstance != null && granularityInstance.getValue() != null) {
-                temporalAttributeValues.setInternationalStringValue(InternationalStringUtils.copy(granularityInstance.getValue(), true));
+                temporalAttributeValues.setInternationalStringValue(InternationalStringUtils.copy(granularityInstance.getValue(), false));
             }
             temporalAttributeValues.setMultilingualValue(true);
         } else {
-            String value = toAttributeInstanceValueToData(granularityInstance);
+            String value = toAttributeInstanceValue(granularityInstance);
             List<String> values = new ArrayList<>();
             values.add(value);
             temporalAttributeValues.setValues(values);

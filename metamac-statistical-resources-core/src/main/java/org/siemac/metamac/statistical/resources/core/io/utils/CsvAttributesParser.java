@@ -28,6 +28,7 @@ import org.siemac.metamac.statistical.resources.core.dto.query.CodeItemDto;
 import org.siemac.metamac.statistical.resources.core.error.ServiceExceptionType;
 import org.siemac.metamac.statistical.resources.core.utils.InternationalStringUtils;
 
+import au.com.bytecode.opencsv.CSVParser;
 import au.com.bytecode.opencsv.CSVReader;
 
 public class CsvAttributesParser {
@@ -52,7 +53,8 @@ public class CsvAttributesParser {
     public CsvAttributesParser(InputStream pxStream, String charsetName, char separator, DataStructure dataStructure, List<String> validLanguages, List<String> validGranularityCodes,
             String temporalGranularityCodelistUrn) throws Exception {
         BufferedReader bufferedReader = getBufferedReader(pxStream, charsetName);
-        csvReader = new CSVReader(bufferedReader, separator);
+        // No escape character: the default '\' silently drops backslashes from values
+        csvReader = new CSVReader(bufferedReader, separator, CSVParser.DEFAULT_QUOTE_CHARACTER, CSVParser.NULL_CHARACTER);
         headers = readDefinition(csvReader);
         if (validLanguages != null) {
             this.validLanguages = validLanguages;

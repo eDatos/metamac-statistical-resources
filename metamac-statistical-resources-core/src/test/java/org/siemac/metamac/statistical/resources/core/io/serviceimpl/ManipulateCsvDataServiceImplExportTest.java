@@ -20,6 +20,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.DataStructure;
+import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.DataType;
 import org.siemac.metamac.statistical.resources.core.dataset.domain.DatasetVersion;
 import org.siemac.metamac.statistical.resources.core.utils.SrmMockUtils;
 
@@ -178,6 +179,43 @@ public class ManipulateCsvDataServiceImplExportTest {
         assertEquals("GRANULARITY", granCols[1]);
         assertEquals("A", granCols[3]);
         assertEquals("value-for-granularity", granCols[4]);
+    }
+
+    // ─── Value escaping ──────────────────────────────────────────────────────────
+
+    @Test
+    public void testExport_valueAndGranularityInstances_keepPipeAndBackslashUnchanged() throws Exception {
+        String value = "a | b $\\frac{1}{2}$";
+        AttributeInstanceDto valueInstance = buildValueInstance(ATTRIBUTE_ID, TIME_DIMENSION_ID, Arrays.asList("2010"), value);
+        GranularityAttributeInstanceDto granInstance = buildGranularityInstance(ATTRIBUTE_ID, TIME_DIMENSION_ID, Arrays.asList("A"), value);
+        mockFacade(Arrays.asList(valueInstance), Arrays.asList(granInstance));
+
+        String[] lines = splitLines(runExport(SrmMockUtils.buildDsdWithTimeDimensionAndTextAttribute(TIME_DIMENSION_ID, ATTRIBUTE_ID)));
+
+        assertEquals(value, lines[1].split("\t")[4]);
+        assertEquals(value, lines[2].split("\t")[4]);
+    }
+
+    @Test
+    public void testExport_valueInstance_quotesValueWithTabAndDoubleQuote() throws Exception {
+        AttributeInstanceDto valueInstance = buildValueInstance(ATTRIBUTE_ID, TIME_DIMENSION_ID, Arrays.asList("2010"), "\tEn la categoría \"Otros\" ");
+        mockFacade(Arrays.asList(valueInstance), Collections.<GranularityAttributeInstanceDto>emptyList());
+
+        String[] lines = splitLines(runExport(SrmMockUtils.buildDsdWithTimeDimensionAndTextAttribute(TIME_DIMENSION_ID, ATTRIBUTE_ID)));
+
+        assertEquals(ATTRIBUTE_ID + "\tVALUE\t" + TIME_DIMENSION_ID + "\t2010\t\"\tEn la categoría \"\"Otros\"\" \"", lines[1]);
+    }
+
+    @Test
+    public void testExport_multilingualValueInstance_quotesSpecialCharactersAndKeepsPipe() throws Exception {
+        AttributeInstanceDto valueInstance = buildValueInstance(ATTRIBUTE_ID, TIME_DIMENSION_ID, Arrays.asList("2010"), "a | b \"c\"");
+        mockFacade(Arrays.asList(valueInstance), Collections.<GranularityAttributeInstanceDto>emptyList());
+        DataStructure dsd = SrmMockUtils.buildDsdWithTimeDimensionAndTextAttribute(TIME_DIMENSION_ID, ATTRIBUTE_ID);
+        dsd.getDataStructureComponents().getAttributes().getAttributes().get(0).getLocalRepresentation().getTextFormat().setTextType(DataType.INTERNATIONAL_STRING);
+
+        String[] lines = splitLines(runExport(dsd));
+
+        assertEquals(ATTRIBUTE_ID + "\tVALUE\t" + TIME_DIMENSION_ID + "\t2010\t\"a | b \"\"c\"\"\"", lines[1]);
     }
 
     // ─── Test helpers ─────────────────────────────────────────────────────────────

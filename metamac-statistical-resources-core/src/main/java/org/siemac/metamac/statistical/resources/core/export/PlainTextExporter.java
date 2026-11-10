@@ -13,6 +13,7 @@ import org.siemac.metamac.core.common.exception.MetamacException;
 import org.siemac.metamac.statistical.resources.core.common.domain.DimensionsFilter;
 import org.siemac.metamac.statistical.resources.core.enume.utils.IstacTimeGranularityCodeEnum;
 import org.siemac.metamac.statistical.resources.core.error.ServiceExceptionType;
+import org.siemac.metamac.statistical.resources.core.utils.AttributesUtils;
 
 import es.gobcan.istac.edatos.dataset.repository.dto.AttributeInstanceObservationDto;
 import es.gobcan.istac.edatos.dataset.repository.dto.CodeDimensionDto;
@@ -65,7 +66,11 @@ public class PlainTextExporter {
     private void writeTransposedRows(List<List> rows) throws MetamacException {
         for (List row : rows) {
             if (checkInTemporalGranularities(row, temporalDimensionIndex, dimensionsFilter) && checkInGeographicalGranularities(row, geographicalDimensionIndex, geographicCodes)) {
-                write(String.join(SEPARATOR, row));
+                List<String> values = new ArrayList<>(row.size());
+                for (Object value : row) {
+                    values.add(AttributesUtils.escapeValueForTsv((String) value));
+                }
+                write(String.join(SEPARATOR, values));
             }
         }
     }
@@ -158,6 +163,7 @@ public class PlainTextExporter {
                 if (useCommaDecimalSeparator && HEADER_OBSERVATION.equals(columnEntry.getKey()) && !value.isEmpty()) {
                     value = value.replace('.', ',');
                 }
+                value = AttributesUtils.escapeValueForTsv(value);
                 line.append(line.length() == 0 ? value : (SEPARATOR + value));
             }
             observationLines.add(line.toString());
