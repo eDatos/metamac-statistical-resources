@@ -1,6 +1,7 @@
 package org.siemac.metamac.sdmx.data.rest.external.v2_1.service;
 
 import static org.mockito.Matchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.when;
 
 import java.io.ByteArrayInputStream;
@@ -372,6 +373,45 @@ public abstract class SdmxRestExternalFacadeV21BaseTest extends MetamacRestBaseT
             }
 
         });
+    }
+
+    @SuppressWarnings("unchecked")
+    protected void mockFindDatasetVersionsByCondition(final DatasetVersion... datasetVersions) throws Exception {
+        doAnswer(new Answer<PagedResult<DatasetVersion>>() {
+
+            @Override
+            public PagedResult<DatasetVersion> answer(InvocationOnMock invocation) throws Throwable {
+                List<ConditionalCriteria> conditions = (List<ConditionalCriteria>) invocation.getArguments()[1];
+                boolean onlyWithData = hasDatasetRepositoryIdNotNullCondition(conditions);
+
+                List<DatasetVersion> datasets = new ArrayList<DatasetVersion>();
+                for (DatasetVersion datasetVersion : datasetVersions) {
+                    if (!onlyWithData || datasetVersion.getDatasetRepositoryId() != null) {
+                        datasets.add(datasetVersion);
+                    }
+                }
+                return new PagedResult<DatasetVersion>(datasets, datasets.size(), datasets.size(), datasets.size(), datasets.size() * 10, 0);
+            }
+        }).when(datasetService).findDatasetVersionsByCondition(any(ServiceContext.class), any(List.class), any(PagingParameter.class));
+    }
+
+    protected DatasetVersion mockDatasetVersionOfFlow(String agencyID, String resourceID, String version, boolean withData) {
+        DatasetVersion mockDatasetVersion = sdmxDataCoreMocks.mockDatasetVersion(agencyID, resourceID, version);
+        mockDatasetVersion.setDatasetRepositoryId(withData ? DATASET_ID : null);
+        mockDatasetVersion.getSiemacMetadataStatisticalResource().setCode(resourceID);
+        mockDatasetVersion.getSiemacMetadataStatisticalResource().getMaintainer().setCodeNested(agencyID);
+        mockDatasetVersion.getSiemacMetadataStatisticalResource().setVersionLogic(version);
+        mockDatasetVersion.getRelatedDsd().setUrn(GeneratorUrnUtils.generateSdmxDatastructureUrn(new String[]{agencyID}, resourceID, version));
+        return mockDatasetVersion;
+    }
+
+    private boolean hasDatasetRepositoryIdNotNullCondition(List<ConditionalCriteria> conditions) {
+        for (ConditionalCriteria conditionalCriteria : conditions) {
+            if (Operator.IsNotNull.equals(conditionalCriteria.getOperator()) && DatasetVersionProperties.datasetRepositoryId().getName().equals(conditionalCriteria.getPropertyFullName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @SuppressWarnings({"unchecked", "static-access"})

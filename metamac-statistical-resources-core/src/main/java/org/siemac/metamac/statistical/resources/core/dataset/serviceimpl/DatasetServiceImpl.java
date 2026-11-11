@@ -91,6 +91,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersio
 import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersionUtils;
 import org.siemac.metamac.statistical.resources.core.dataset.utils.DatasetVersioningCopyUtils;
 import org.siemac.metamac.statistical.resources.core.dto.BasicVersionableStatisticalResourceDto;
+import org.siemac.metamac.statistical.resources.core.enume.audit.domain.AuditEventTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.dataset.domain.DataSourceTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.NextVersionTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
@@ -136,6 +137,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.TransactionStatus;
 import org.springframework.transaction.support.TransactionCallback;
+import org.springframework.transaction.support.TransactionSynchronizationAdapter;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import es.gobcan.istac.edatos.dataset.repository.domain.DatasetRepositoryExceptionCodeEnum;
@@ -787,6 +790,48 @@ public class DatasetServiceImpl extends DatasetServiceImplBase {
         // Remove data dataset-repository
         log.info("The dataset table will be deleted from the repository when trying to delete the dataset version. Dataset = {}", datasetRepositoryId);
         tryToDeleteDatasetRepository(datasetRepositoryId);
+    }
+
+    @Override
+    public DatasetVersion deleteDatasetVersionData(ServiceContext ctx, final String datasetVersionUrn, String statisticalOperationUrn, InternationalString justification) throws MetamacException {
+        datasetServiceInvocationValidator.checkDeleteDatasetVersionData(ctx, datasetVersionUrn, statisticalOperationUrn, justification);
+        DatasetVersion datasetVersion = retrieveDatasetVersionByUrn(ctx, datasetVersionUrn);
+        if (!statisticalOperationUrn.equals(datasetVersion.getSiemacMetadataStatisticalResource().getStatisticalOperation().getUrn())) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_NOT_IN_STATISTICAL_OPERATION, datasetVersionUrn, statisticalOperationUrn);
+        }
+        checkNotTasksInProgress(ctx, datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
+
+        if (getDatasetVersionRepository().isLastVersion(datasetVersionUrn)) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_VERSION, datasetVersionUrn);
+        }
+
+        DatasetVersion lastPublishedVersion = getDatasetVersionRepository().retrieveLastPublishedVersion(datasetVersion.getDataset().getIdentifiableStatisticalResource().getUrn());
+        if (lastPublishedVersion != null && lastPublishedVersion.getSiemacMetadataStatisticalResource().getUrn().equals(datasetVersionUrn)) {
+            throw new MetamacException(ServiceExceptionType.DATASET_VERSION_CANT_DELETE_DATA_LAST_PUBLISHED_VERSION, datasetVersionUrn);
+        }
+
+        final String datasetRepositoryId = datasetVersion.getDatasetRepositoryId();
+        if (datasetRepositoryId == null) {
+            throw new MetamacException(ServiceExceptionType.DATASET_NO_DATA, datasetVersionUrn);
+        }
+        datasetVersion.setDatasetRepositoryId(null);
+        datasetVersion = getDatasetVersionRepository().save(datasetVersion);
+        getAuditService().createAuditEvent(ctx, AuditEventTypeEnum.DATASET_VERSION_DATA_DELETED, datasetVersionUrn, statisticalOperationUrn, justification);
+
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronizationAdapter() {
+
+            @Override
+            public void afterCommit() {
+                try {
+                    log.info("Deleting data of dataset version {}, repository {}", datasetVersionUrn, datasetRepositoryId);
+                    statisticsDatasetRepositoriesServiceFacade.deleteDatasetRepository(datasetRepositoryId);
+                } catch (Exception e) {
+                    log.error("Dataset repository [{}] could not be deleted", datasetRepositoryId, e);
+                }
+            }
+        });
+
+        return datasetVersion;
     }
 
     private void updateReplacedVersionIsReplacedByVersion(DatasetVersion datasetVersion) {

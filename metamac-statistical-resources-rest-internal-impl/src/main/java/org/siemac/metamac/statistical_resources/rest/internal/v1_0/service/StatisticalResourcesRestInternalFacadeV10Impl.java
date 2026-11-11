@@ -45,6 +45,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.domain.DatasetVersi
 import org.siemac.metamac.statistical.resources.core.dataset.domain.DatasetVersionProperties;
 import org.siemac.metamac.statistical.resources.core.dataset.domain.DatasetVersionRepository;
 import org.siemac.metamac.statistical.resources.core.enume.domain.StatisticalResourceTypeEnum;
+import org.siemac.metamac.statistical.resources.core.error.ServiceExceptionType;
 import org.siemac.metamac.statistical.resources.core.geocache.domain.GeoCacheByRelatedResource;
 import org.siemac.metamac.statistical.resources.core.geocache.domain.GeoCacheResource;
 import org.siemac.metamac.statistical.resources.core.multidataset.domain.MultidatasetVersion;
@@ -267,6 +268,11 @@ public class StatisticalResourcesRestInternalFacadeV10Impl implements Statistica
     }
 
     private TabularDataDto getTransposedObservationsExtendedByDimensions(DatasetVersion datasetVersion, Map<String, List<String>> dimensions) throws Exception {
+
+        // The data may have been deleted while the metadata is kept
+        if (datasetVersion.getDatasetRepositoryId() == null) {
+            throw new MetamacException(ServiceExceptionType.DATASET_NO_DATA, datasetVersion.getSiemacMetadataStatisticalResource().getUrn());
+        }
 
         List<String> dimensionsNames = new ArrayList<>();
         String dimensionName = commonDo2RestMapper.getMeasureDimensionName(datasetVersion.getRelatedDsd().getUrn());

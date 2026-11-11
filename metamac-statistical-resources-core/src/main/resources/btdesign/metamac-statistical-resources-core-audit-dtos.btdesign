@@ -1,0 +1,20 @@
+import "classpath:/btdesign/metamac-core-common-dtos.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-common-dtos.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-audit-enums.btdesign"
+
+Application AuditStatisticalResourcesDto {
+	basePackage=unused
+
+	Module dtos_audit {
+		basePackage=org.siemac.metamac.statistical.resources.core.dto.audit
+
+		DataTransferObject AuditEventDto extends @IdentityDto {
+			- @AuditEventTypeEnum eventType;
+			String resourceUrn;
+			String statisticalOperationUrn;
+			String principal;
+			JAVADATE eventDate;
+			- @InternationalStringDto justification nullable;
+		}
+	}
+}
