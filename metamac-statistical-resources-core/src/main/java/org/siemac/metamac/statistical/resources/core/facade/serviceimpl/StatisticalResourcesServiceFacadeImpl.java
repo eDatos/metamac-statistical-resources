@@ -19,6 +19,7 @@ import org.siemac.metamac.core.common.criteria.MetamacCriteria;
 import org.siemac.metamac.core.common.criteria.MetamacCriteriaResult;
 import org.siemac.metamac.core.common.criteria.SculptorCriteria;
 import org.siemac.metamac.core.common.dto.ExternalItemDto;
+import org.siemac.metamac.core.common.dto.InternationalStringDto;
 import org.siemac.metamac.core.common.enume.domain.TypeExternalArtefactsEnum;
 import org.siemac.metamac.core.common.enume.domain.VersionTypeEnum;
 import org.siemac.metamac.core.common.exception.ExceptionLevelEnum;
@@ -36,9 +37,14 @@ import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.Resourc
 import org.siemac.metamac.srm.core.stream.message.DataStructureDefinitionAvro;
 import org.siemac.metamac.sso.utils.SecurityUtils;
 import org.siemac.metamac.statistical.operations.core.stream.messages.OperationAvro;
+import org.siemac.metamac.statistical.resources.core.audit.criteria.mapper.AuditEventMetamacCriteria2SculptorCriteriaMapper;
+import org.siemac.metamac.statistical.resources.core.audit.criteria.mapper.AuditEventSculptorCriteria2MetamacCriteriaMapper;
+import org.siemac.metamac.statistical.resources.core.audit.domain.AuditEvent;
 import org.siemac.metamac.statistical.resources.core.cache.serviceapi.ResourceCacheInvalidationService;
 import org.siemac.metamac.statistical.resources.core.common.domain.ExternalItem;
+import org.siemac.metamac.statistical.resources.core.common.domain.InternationalString;
 import org.siemac.metamac.statistical.resources.core.common.mapper.CommonDo2DtoMapper;
+import org.siemac.metamac.statistical.resources.core.common.mapper.CommonDto2DoMapper;
 import org.siemac.metamac.statistical.resources.core.common.utils.DsdProcessor;
 import org.siemac.metamac.statistical.resources.core.common.utils.DsdProcessor.DsdAttribute;
 import org.siemac.metamac.statistical.resources.core.constraint.api.ConstraintsService;
@@ -64,6 +70,7 @@ import org.siemac.metamac.statistical.resources.core.dataset.mapper.StatRepoDto2
 import org.siemac.metamac.statistical.resources.core.dataset.mapper.StatisticalResourcesDto2StatRepoDtoMapper;
 import org.siemac.metamac.statistical.resources.core.dto.BasicVersionableStatisticalResourceDto;
 import org.siemac.metamac.statistical.resources.core.dto.RelatedResourceDto;
+import org.siemac.metamac.statistical.resources.core.dto.audit.AuditEventDto;
 import org.siemac.metamac.statistical.resources.core.dto.constraint.ContentConstraintDto;
 import org.siemac.metamac.statistical.resources.core.dto.constraint.RegionValueDto;
 import org.siemac.metamac.statistical.resources.core.dto.datasets.CategorisationDto;
@@ -88,6 +95,7 @@ import org.siemac.metamac.statistical.resources.core.dto.query.CodeItemDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.PurposeDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionBaseDto;
 import org.siemac.metamac.statistical.resources.core.dto.query.QueryVersionDto;
+import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
 import org.siemac.metamac.statistical.resources.core.enume.domain.StatisticalResourceTypeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.utils.IstacTimeGranularityCodeEnum;
 import org.siemac.metamac.statistical.resources.core.enume.utils.IstacTimeUtils;
@@ -178,6 +186,9 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
     private DatasetDto2DoMapper                                       datasetDto2DoMapper;
 
     @Autowired
+    private CommonDto2DoMapper                                        commonDto2DoMapper;
+
+    @Autowired
     private PublicationDo2DtoMapper                                   publicationDo2DtoMapper;
 
     @Autowired
@@ -209,6 +220,12 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
 
     @Autowired
     private DatasetVersionMetamacCriteria2SculptorCriteriaMapper      datasetVersionMetamacCriteria2SculptorCriteriaMapper;
+
+    @Autowired
+    private AuditEventMetamacCriteria2SculptorCriteriaMapper          auditEventMetamacCriteria2SculptorCriteriaMapper;
+
+    @Autowired
+    private AuditEventSculptorCriteria2MetamacCriteriaMapper          auditEventSculptorCriteria2MetamacCriteriaMapper;
 
     @Autowired
     private DatasetVersionSculptorCriteria2MetamacCriteriaMapper      datasetVersionSculptorCriteria2MetamacCriteriaMapper;
@@ -848,6 +865,32 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
 
         // Delete
         getDatasetService().deleteDatasetVersion(ctx, urn);
+    }
+
+    @Override
+    public void deleteDatasetVersionData(ServiceContext ctx, String urn, String statisticalOperationUrn, InternationalStringDto justification) throws MetamacException {
+        // Security
+        DatasetsSecurityUtils.canDeleteDatasetVersionData(ctx);
+
+        // Delete data (metadata is kept)
+        InternationalString justificationDo = commonDto2DoMapper.internationalStringDtoToDo(justification, null, ServiceExceptionParameters.AUDIT_EVENT_JUSTIFICATION);
+        DatasetVersion datasetVersion = getDatasetService().deleteDatasetVersionData(ctx, urn, statisticalOperationUrn, justificationDo);
+
+        // Notify the change to the stream messaging service (like Apache Kafka), as in any other published version change. External users are not notified
+        if (ProcStatusEnum.PUBLISHED.equals(datasetVersion.getSiemacMetadataStatisticalResource().getProcStatus())) {
+            datasetLifecycleService.sendNewVersionPublishedStreamMessageByResource(ctx, datasetVersion);
+        }
+    }
+
+    @Override
+    public MetamacCriteriaResult<AuditEventDto> findAuditEventsByCondition(ServiceContext ctx, MetamacCriteria criteria) throws MetamacException {
+        DatasetsSecurityUtils.canAccessAdministration(ctx);
+
+        SculptorCriteria sculptorCriteria = auditEventMetamacCriteria2SculptorCriteriaMapper.getAuditEventCriteriaMapper().metamacCriteria2SculptorCriteria(criteria);
+
+        PagedResult<AuditEvent> result = getAuditService().findAuditEventsByCondition(ctx, sculptorCriteria.getConditions(), sculptorCriteria.getPagingParameter());
+
+        return auditEventSculptorCriteria2MetamacCriteriaMapper.pageResultToMetamacCriteriaResultAuditEvent(result, sculptorCriteria.getPageSize());
     }
 
     @Override

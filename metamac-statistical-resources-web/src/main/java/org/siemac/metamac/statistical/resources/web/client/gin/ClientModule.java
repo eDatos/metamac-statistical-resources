@@ -1,10 +1,13 @@
 package org.siemac.metamac.statistical.resources.web.client.gin;
 
 import org.siemac.metamac.statistical.resources.navigation.shared.NameTokens;
+import org.siemac.metamac.statistical.resources.web.client.AdminGatekeeper;
 import org.siemac.metamac.statistical.resources.web.client.LoggedInGatekeeper;
 import org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesPlaceManager;
 import org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWebConstants;
 import org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWebMessages;
+import org.siemac.metamac.statistical.resources.web.client.administration.presenter.AdministrationPresenter;
+import org.siemac.metamac.statistical.resources.web.client.administration.view.AdministrationViewImpl;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetAttributesTabPresenter;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetCategorisationsTabPresenter;
 import org.siemac.metamac.statistical.resources.web.client.dataset.presenter.DatasetConstraintsTabPresenter;
@@ -79,9 +82,12 @@ public class ClientModule extends AbstractPresenterModule {
 
         // Gate keeper
         bind(LoggedInGatekeeper.class).in(Singleton.class);
+        bind(AdminGatekeeper.class).in(Singleton.class);
 
         // Presenters
         bindPresenter(MainPagePresenter.class, MainPagePresenter.MainPageView.class, MainPageViewImpl.class, MainPagePresenter.MainPageProxy.class);
+
+        bindPresenter(AdministrationPresenter.class, AdministrationPresenter.AdministrationView.class, AdministrationViewImpl.class, AdministrationPresenter.AdministrationProxy.class);
 
         bindPresenter(OperationPresenter.class, OperationPresenter.OperationView.class, OperationViewImpl.class, OperationPresenter.OperationProxy.class);
         bindPresenter(OperationListPresenter.class, OperationListPresenter.OperationListView.class, OperationListViewImpl.class, OperationListPresenter.OperationListProxy.class);

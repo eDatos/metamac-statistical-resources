@@ -1,6 +1,7 @@
 package org.siemac.metamac.statistical.resources.web.server;
 
 import org.siemac.metamac.statistical.resources.web.server.handlers.ValidateTicketActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.administration.GetAuditEventsActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetHelpUrlActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetInitialValuesActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.base.GetLatestResourceVersionActionHandler;
@@ -102,7 +103,9 @@ import org.siemac.metamac.statistical.resources.web.server.handlers.query.GetVer
 import org.siemac.metamac.statistical.resources.web.server.handlers.query.SaveQueryVersionActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.query.UpdateQueryVersionProcStatusActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.query.UpdateQueryVersionsProcStatusActionHandler;
+import org.siemac.metamac.statistical.resources.web.server.handlers.task.DeleteDatasetVersionDataActionHandler;
 import org.siemac.metamac.statistical.resources.web.server.handlers.task.ReloadKafkaTopicActionHandler;
+import org.siemac.metamac.statistical.resources.web.shared.administration.GetAuditEventsAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetHelpUrlAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetInitialValuesAction;
 import org.siemac.metamac.statistical.resources.web.shared.base.GetLatestResourceVersionAction;
@@ -204,6 +207,7 @@ import org.siemac.metamac.statistical.resources.web.shared.query.GetVersionsOfQu
 import org.siemac.metamac.statistical.resources.web.shared.query.SaveQueryVersionAction;
 import org.siemac.metamac.statistical.resources.web.shared.query.UpdateQueryVersionProcStatusAction;
 import org.siemac.metamac.statistical.resources.web.shared.query.UpdateQueryVersionsProcStatusAction;
+import org.siemac.metamac.statistical.resources.web.shared.task.DeleteDatasetVersionDataAction;
 import org.siemac.metamac.statistical.resources.web.shared.task.ReloadKafkaTopicAction;
 import org.siemac.metamac.web.common.server.handlers.CloseSessionActionHandler;
 import org.siemac.metamac.web.common.server.handlers.GetLoginPageUrlActionHandler;
@@ -363,6 +367,12 @@ public class ServerModule extends HandlerModule {
 
         // KAFKA TOPIC RELOAD
         bindHandler(ReloadKafkaTopicAction.class, ReloadKafkaTopicActionHandler.class);
+
+        // DELETE DATASET VERSION DATA
+        bindHandler(DeleteDatasetVersionDataAction.class, DeleteDatasetVersionDataActionHandler.class);
+
+        // AUDIT EVENTS
+        bindHandler(GetAuditEventsAction.class, GetAuditEventsActionHandler.class);
 
         // This action should be removed to use CAS authentication
         bindHandler(MockCASUserAction.class, MockCASUserActionHandler.class);

@@ -2,6 +2,7 @@ package org.siemac.metamac.statistical.resources.core.utils;
 
 import java.util.regex.Pattern;
 
+import org.apache.commons.lang3.StringUtils;
 import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.DataType;
 import org.siemac.metamac.statistical.resources.core.common.utils.DsdProcessor.DsdAttribute;
 
@@ -25,7 +26,9 @@ public class AttributesUtils {
         if (value == null) {
             return null;
         }
-        // Escape tabs and newlines that could break TSV structure, then trim whitespace
-        return value.replace("\t", " ").replace("\r", " ").replace("\n", " ").trim();
+        if (StringUtils.containsAny(value, '\t', '\r', '\n', '"')) {
+            return '"' + value.replace("\"", "\"\"") + '"';
+        }
+        return value;
     }
 }

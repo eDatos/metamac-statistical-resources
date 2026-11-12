@@ -12,6 +12,9 @@ import "classpath:/btdesign/metamac-statistical-resources-core-queries-dtos.btde
 import "classpath:/btdesign/metamac-statistical-resources-core-datasets.btdesign"
 import "classpath:/btdesign/metamac-statistical-resources-core-datasets-dtos.btdesign"
 
+import "classpath:/btdesign/metamac-statistical-resources-core-audit.btdesign"
+import "classpath:/btdesign/metamac-statistical-resources-core-audit-dtos.btdesign"
+
 import "classpath:/btdesign/metamac-statistical-resources-core-publications.btdesign"
 import "classpath:/btdesign/metamac-statistical-resources-core-publications-dtos.btdesign"
 
@@ -35,6 +38,7 @@ Application FacadeStatisticalResources {
 		Service StatisticalResourcesServiceFacade {
 			> @QueryService
 			> @DatasetService
+			> @AuditService
 			> @PublicationService
 			> @MultidatasetService
 			> @DatasetLifecycleService
@@ -116,6 +120,10 @@ Application FacadeStatisticalResources {
 			@DatasetVersionDto copyDatasetVersion(@DatasetVersionDto datasetVersionDto) throws MetamacException;
             "Deletes dataset"
             deleteDatasetVersion(String urn) throws MetamacException;
+            "Deletes only the data of a dataset version (administration)"
+            void deleteDatasetVersionData(String urn, String statisticalOperationUrn, @InternationalStringDto justification) throws MetamacException;
+            "Finds the audit events by criteria (administration)"
+            MetamacCriteriaResult<@AuditEventDto> findAuditEventsByCondition(MetamacCriteria criteria) throws MetamacException;
             "Finds datasets by criteria"
             MetamacCriteriaResult<@DatasetVersionBaseDto> findDatasetsVersionsByCondition(MetamacCriteria criteria) throws MetamacException;
             "Retrieves a dataset by URN"

@@ -12,7 +12,7 @@
 
 	<groupId>org.siemac.metamac.metamac-statistical-resources</groupId>
 	<artifactId>metamac-statistical-resources-parent</artifactId>
-	<version>11.10.1-SNAPSHOT</version>
+	<version>11.11.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>METAMAC :: STATISTICAL RESOURCES :: PARENT</name>
 	<description>METAMAC :: STATISTICAL RESOURCES :: PARENT</description>
@@ -55,7 +55,7 @@
         <!-- EDATOS DATASET REPOSITORY -->
         <edatos-dataset-repository.version>3.7.0</edatos-dataset-repository.version>
         
-		<statistic-parser.version>2.1.0</statistic-parser.version>
+		<statistic-parser.version>2.1.1-SNAPSHOT</statistic-parser.version>
 		<statistic-sdmx-srm-rest-external-api.version>4.10.0</statistic-sdmx-srm-rest-external-api.version>
 
 		<!-- WEB -->

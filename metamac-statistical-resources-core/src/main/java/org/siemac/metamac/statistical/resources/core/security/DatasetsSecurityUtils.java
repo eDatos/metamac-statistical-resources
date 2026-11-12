@@ -303,6 +303,18 @@ public class DatasetsSecurityUtils extends SecurityUtils {
         }
     }
 
+    public static void canDeleteDatasetVersionData(ServiceContext ctx) throws MetamacException {
+        if (!SharedDatasetsSecurityUtils.canDeleteDatasetVersionData(getMetamacPrincipal(ctx))) {
+            throwExceptionIfOperationNotAllowed(ctx);
+        }
+    }
+
+    public static void canAccessAdministration(ServiceContext ctx) throws MetamacException {
+        if (!SharedDatasetsSecurityUtils.canAccessAdministration(getMetamacPrincipal(ctx))) {
+            throwExceptionIfOperationNotAllowed(ctx);
+        }
+    }
+
     public static void canUpdateGeoCacheRelatedResource(ServiceContext ctx) throws MetamacException {
         if (!SharedDatasetsSecurityUtils.canUpdateGeoCacheRelatedResource(getMetamacPrincipal(ctx))) {
             throwExceptionIfOperationNotAllowed(ctx);
