@@ -5,6 +5,8 @@ import static org.siemac.metamac.statistical.resources.web.client.StatisticalRes
 
 import org.siemac.metamac.core.common.dto.ExternalItemDto;
 import org.siemac.metamac.core.common.util.shared.StringUtils;
+import org.siemac.metamac.statistical.resources.core.enume.domain.NextVersionTypeEnum;
+import org.siemac.metamac.statistical.resources.core.enume.domain.ProcStatusEnum;
 import org.siemac.metamac.statistical.resources.web.client.constants.StatisticalResourceWebConstants;
 import org.siemac.metamac.statistical.resources.web.client.model.ds.LifeCycleResourceDS;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
@@ -20,12 +22,12 @@ import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomCheckboxItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDatePickerItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.external.SearchExternalItemLinkItem;
 import org.siemac.metamac.web.common.shared.criteria.MetamacWebCriteria;
 
 import com.smartgwt.client.types.SelectionStyle;
 import com.smartgwt.client.widgets.form.fields.FormItem;
-import com.smartgwt.client.widgets.form.fields.SelectItem;
 import com.smartgwt.client.widgets.form.fields.TextItem;
 import com.smartgwt.client.widgets.form.fields.events.ClickEvent;
 import com.smartgwt.client.widgets.form.fields.events.ClickHandler;
@@ -61,13 +63,15 @@ public abstract class LifeCycleResourceSearchSectionStack extends BaseAdvancedSe
         TextItem urn = new TextItem(LifeCycleResourceDS.URN, getConstants().identifiableStatisticalResourceURN());
         TextItem description = new TextItem(LifeCycleResourceDS.DESCRIPTION, getConstants().nameableStatisticalResourceDescription());
 
-        SelectItem nextVersionType = new SelectItem(LifeCycleResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion());
-        nextVersionType.setValueMap(CommonUtils.getStatisticalResourceNextVersionHashMap());
+        I18nSelectItem nextVersionType = new I18nSelectItem(LifeCycleResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion(), NextVersionTypeEnum.values(),
+                CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX, false);
+        nextVersionType.setAllowEmptyValue(true);
 
         CustomDatePickerItem nextVersionDate = createFieldDateNextVersion();
 
-        SelectItem procStatus = new SelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus());
-        procStatus.setValueMap(CommonUtils.getProcStatusHashMap());
+        I18nSelectItem procStatus = new I18nSelectItem(LifeCycleResourceDS.PROC_STATUS, getConstants().lifeCycleStatisticalResourceProcStatus(), ProcStatusEnum.values(),
+                CommonUtils.PROC_STATUS_ENUM_PREFIX, false);
+        procStatus.setAllowEmptyValue(true);
 
         CustomCheckboxItem isLastVersion = new CustomCheckboxItem(LifeCycleResourceDS.LAST_VERSION, MetamacWebCommon.getConstants().isLastVersion());
         isLastVersion.setValue(true);

@@ -21,8 +21,8 @@ import org.siemac.metamac.web.common.client.utils.InternationalStringUtils;
 import org.siemac.metamac.web.common.client.widgets.actions.search.SearchPaginatedAction;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomCheckboxItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.external.SearchExternalItemLinkItem;
 
@@ -54,8 +54,9 @@ public class NewDatasetWindow extends NewStatisticalResourceWindow {
         
         CustomCheckboxItem keepAllDataCheckBoxItem = createKeepAllDataCheckBoxItem();
 
-        RequiredSelectItem dataSourceTypeItem = new RequiredSelectItem(DatasetDS.DATA_SOURCE_TYPE, getConstants().datasetVersionDataSourceType());
-        dataSourceTypeItem.setValueMap(CommonUtils.getDataSourceTypeHashMap());
+        I18nSelectItem dataSourceTypeItem = new I18nSelectItem(DatasetDS.DATA_SOURCE_TYPE, getConstants().datasetVersionDataSourceType(), DataSourceTypeEnum.values(),
+                CommonUtils.DATA_SOURCE_TYPE_ENUM_PREFIX);
+        dataSourceTypeItem.setRequired(true);
         dataSourceTypeItem.setAlign(Alignment.LEFT);
 
         CustomButtonItem saveItem = new CustomButtonItem(FIELD_SAVE, getConstants().datasetCreate());

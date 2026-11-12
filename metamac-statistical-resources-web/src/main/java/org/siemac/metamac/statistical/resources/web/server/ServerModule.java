@@ -214,11 +214,13 @@ import org.siemac.metamac.web.common.server.handlers.GetLoginPageUrlActionHandle
 import org.siemac.metamac.web.common.server.handlers.GetNavigationBarUrlActionHandler;
 import org.siemac.metamac.web.common.server.handlers.LoadConfigurationPropertiesActionHandler;
 import org.siemac.metamac.web.common.server.handlers.MockCASUserActionHandler;
+import org.siemac.metamac.web.common.server.handlers.ParseMessagesActionHandler;
 import org.siemac.metamac.web.common.shared.CloseSessionAction;
 import org.siemac.metamac.web.common.shared.GetLoginPageUrlAction;
 import org.siemac.metamac.web.common.shared.GetNavigationBarUrlAction;
 import org.siemac.metamac.web.common.shared.LoadConfigurationPropertiesAction;
 import org.siemac.metamac.web.common.shared.MockCASUserAction;
+import org.siemac.metamac.web.common.shared.ParseMessagesAction;
 import org.siemac.metamac.web.common.shared.ValidateTicketAction;
 import org.springframework.stereotype.Component;
 
@@ -357,6 +359,7 @@ public class ServerModule extends HandlerModule {
         bindHandler(GetHelpUrlAction.class, GetHelpUrlActionHandler.class);
 
         bindHandler(LoadConfigurationPropertiesAction.class, LoadConfigurationPropertiesActionHandler.class);
+        bindHandler(ParseMessagesAction.class, ParseMessagesActionHandler.class);
 
         // GEOGRAPHICAL CACHE
         bindHandler(UpdateGeographicCoverageVariableElementsCacheAction.class, UpdateGeographicCoverageVariableElementsCacheActionHandler.class);

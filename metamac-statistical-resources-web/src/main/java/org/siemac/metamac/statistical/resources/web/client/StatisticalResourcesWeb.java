@@ -14,8 +14,10 @@ import org.siemac.metamac.statistical.resources.web.shared.base.GetInitialValues
 import org.siemac.metamac.web.common.client.MetamacSecurityEntryPoint;
 import org.siemac.metamac.web.common.client.events.ShowMessageEvent;
 import org.siemac.metamac.web.common.client.gin.MetamacWebGinjector;
+import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.rpc.AsyncCallback;
 
 /**
@@ -42,7 +44,16 @@ public class StatisticalResourcesWeb extends MetamacSecurityEntryPoint {
 
     @Override
     protected void onBeforeLoadApplication() {
+        ApplicationEditionLanguages.registerMessages(StatisticalResourcesEnumBundle.ENUM_BUNDLE, ginjector.getDispatcher(), new Command() {
 
+            @Override
+            public void execute() {
+                continueLoadApplication();
+            }
+        });
+    }
+
+    private void continueLoadApplication() {
         ginjector.getDispatcher().execute(new GetInitialValuesAction(), new AsyncCallback<GetInitialValuesResult>() {
 
             @Override

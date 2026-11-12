@@ -18,7 +18,7 @@ import org.siemac.metamac.web.common.client.utils.DateUtils;
 import org.siemac.metamac.web.common.client.utils.FormItemUtils;
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDatePickerItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.ViewTextItem;
 
@@ -90,8 +90,9 @@ public class LifeCycleResourceVersionEditionForm extends GroupDynamicForm {
         validTo.setShowIfCondition(DatasetWidgetsUtil.getIsSingleUpdateFunction(isMultipleUpdate));
         validTo.setCanEdit(false);
 
-        final CustomSelectItem nextVersion = new CustomSelectItem(VersionableResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion());
-        nextVersion.setValueMap(CommonUtils.getStatisticalResourceNextVersionHashMap());
+        final I18nSelectItem nextVersion = new I18nSelectItem(VersionableResourceDS.NEXT_VERSION, getConstants().versionableStatisticalResourceNextVersion(), NextVersionTypeEnum.values(),
+                CommonUtils.NEXT_VERSION_TYPE_ENUM_PREFIX);
+        nextVersion.setAllowEmptyValue(true);
         nextVersion.addChangedHandler(FormItemUtils.getMarkForRedrawChangedHandler(this));
         nextVersion.setValidators(new CustomRequiredValidator() {
 

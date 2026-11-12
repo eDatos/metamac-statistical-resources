@@ -7,6 +7,7 @@ import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.widgets.form.CustomDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 
 import com.smartgwt.client.types.Alignment;
 import com.smartgwt.client.widgets.Window;
@@ -14,7 +15,6 @@ import com.smartgwt.client.widgets.events.CloseClickEvent;
 import com.smartgwt.client.widgets.events.CloseClickHandler;
 import com.smartgwt.client.widgets.events.VisibilityChangedEvent;
 import com.smartgwt.client.widgets.events.VisibilityChangedHandler;
-import com.smartgwt.client.widgets.form.fields.SelectItem;
 import com.smartgwt.client.widgets.form.fields.events.HasClickHandlers;
 
 public class ExportDatasourcesWindow extends Window {
@@ -51,8 +51,8 @@ public class ExportDatasourcesWindow extends Window {
             }
         });
 
-        SelectItem decimalSeparatorItem = new SelectItem(FIELD_DECIMAL_SEPARATOR, getConstants().decimalSeparatorTypeEnumLabel());
-        decimalSeparatorItem.setValueMap(CommonUtils.getDecimalSeparatorTypeHashMap());
+        I18nSelectItem decimalSeparatorItem = new I18nSelectItem(FIELD_DECIMAL_SEPARATOR, getConstants().decimalSeparatorTypeEnumLabel(), DecimalSeparatorTypeEnum.values(),
+                CommonUtils.DECIMAL_SEPARATOR_TYPE_ENUM_PREFIX, false);
         decimalSeparatorItem.setValue(DecimalSeparatorTypeEnum.POINT.name());
         decimalSeparatorItem.setAlign(Alignment.LEFT);
         decimalSeparatorItem.setWidth("*");

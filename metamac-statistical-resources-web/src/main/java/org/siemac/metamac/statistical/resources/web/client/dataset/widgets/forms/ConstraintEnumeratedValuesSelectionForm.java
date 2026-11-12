@@ -1,11 +1,12 @@
 package org.siemac.metamac.statistical.resources.web.client.dataset.widgets.forms;
 
 import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getConstants;
-import static org.siemac.metamac.statistical.resources.web.client.StatisticalResourcesWeb.getCoreMessages;
 
 import org.siemac.metamac.core.common.util.shared.BooleanUtils;
 import org.siemac.metamac.statistical.resources.web.client.dataset.model.ds.DimensionConstraintsDS;
 import org.siemac.metamac.statistical.resources.web.client.dataset.widgets.ItemsSelectionTreeItem;
+import org.siemac.metamac.statistical.resources.web.client.enums.DatasetConstraintInclusionTypeEnum;
+import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.web.common.client.widgets.form.fields.ViewTextItem;
 
 import com.smartgwt.client.types.Alignment;
@@ -32,6 +33,6 @@ public class ConstraintEnumeratedValuesSelectionForm extends ConstraintEnumerate
     @Override
     protected void setInclusionTypeValue(Boolean isIncluded) {
         setValue(DimensionConstraintsDS.INCLUSION_TYPE,
-                BooleanUtils.isTrue(isIncluded) ? getCoreMessages().datasetConstraintInclusionTypeEnumINCLUSION() : getCoreMessages().datasetConstraintInclusionTypeEnumEXCLUSION());
+                CommonUtils.getConstraintInclusionTypeName(BooleanUtils.isTrue(isIncluded) ? DatasetConstraintInclusionTypeEnum.INCLUSION : DatasetConstraintInclusionTypeEnum.EXCLUSION));
     }
 }
