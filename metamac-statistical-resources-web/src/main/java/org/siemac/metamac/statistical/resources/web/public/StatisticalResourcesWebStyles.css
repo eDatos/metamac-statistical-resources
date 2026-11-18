@@ -169,3 +169,14 @@ a:HOVER {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+
+.structureElementPanel .staticFormItemTextBox {
+	overflow-wrap: anywhere;
+}
+
+.titleLabelHover {
+	width: max-content;
+	max-width: 400px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}

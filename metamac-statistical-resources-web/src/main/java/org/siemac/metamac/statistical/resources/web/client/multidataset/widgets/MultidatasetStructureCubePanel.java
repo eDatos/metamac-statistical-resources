@@ -58,6 +58,7 @@ public class MultidatasetStructureCubePanel extends VLayout {
     private MultidatasetStructureTabUiHandlers                    uiHandlers;
 
     public MultidatasetStructureCubePanel() {
+        setStyleName("structureElementPanel");
 
         mainFormLayout = new InternationalMainFormLayout();
         bindMainFormLayoutEvents();

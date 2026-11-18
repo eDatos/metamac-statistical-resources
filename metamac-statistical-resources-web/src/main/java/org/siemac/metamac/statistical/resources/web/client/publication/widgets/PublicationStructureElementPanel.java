@@ -66,6 +66,7 @@ public class PublicationStructureElementPanel extends VLayout {
     private PublicationStructureTabUiHandlers                     uiHandlers;
 
     public PublicationStructureElementPanel() {
+        setStyleName("structureElementPanel");
 
         mainFormLayout = new InternationalMainFormLayout();
         bindMainFormLayoutEvents();

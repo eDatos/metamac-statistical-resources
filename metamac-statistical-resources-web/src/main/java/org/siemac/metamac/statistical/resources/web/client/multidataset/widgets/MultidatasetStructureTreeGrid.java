@@ -384,7 +384,7 @@ public class MultidatasetStructureTreeGrid extends NavigableTreeGrid {
 
         addTreeNodesToTreeGrid(new MultidatasetCubeTreeNode[]{multidatasetVersionRootNode});
 
-        setAutoFitMaxRecords(multidatasetVersionDto.getCubes().size());
+        setAutoFitMaxRecords(multidatasetVersionDto.getCubes().size() + 1);
 
         setCanDrag(MultidatasetClientSecurityUtils.canUpdateCubeLocation(multidatasetVersion.getProcStatus()));
     }
