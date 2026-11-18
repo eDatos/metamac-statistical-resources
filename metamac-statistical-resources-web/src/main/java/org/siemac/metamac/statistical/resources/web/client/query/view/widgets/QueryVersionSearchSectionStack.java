@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.siemac.metamac.core.common.dto.ExternalItemDto;
 import org.siemac.metamac.statistical.resources.core.dto.RelatedResourceDto;
+import org.siemac.metamac.statistical.resources.core.enume.query.domain.QueryStatusEnum;
+import org.siemac.metamac.statistical.resources.core.enume.query.domain.QueryTypeEnum;
 import org.siemac.metamac.statistical.resources.web.client.constants.StatisticalResourceWebConstants;
 import org.siemac.metamac.statistical.resources.web.client.model.ds.SiemacMetadataDS;
 import org.siemac.metamac.statistical.resources.web.client.query.model.ds.QueryDS;
@@ -22,10 +24,10 @@ import org.siemac.metamac.statistical.resources.web.shared.utils.RelatedResource
 import org.siemac.metamac.web.common.client.view.handlers.BaseUiHandlers;
 import org.siemac.metamac.web.common.client.widgets.actions.search.SearchPaginatedAction;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDateItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.handlers.CustomLinkItemNavigationClickHandler;
 import org.siemac.metamac.web.common.shared.criteria.MetamacWebCriteria;
 
-import com.smartgwt.client.widgets.form.fields.SelectItem;
 import com.smartgwt.client.widgets.form.fields.events.ClickHandler;
 import com.smartgwt.client.widgets.form.fields.events.FormItemClickHandler;
 import com.smartgwt.client.widgets.form.fields.events.FormItemIconClickEvent;
@@ -58,11 +60,11 @@ public class QueryVersionSearchSectionStack extends LifeCycleResourceSearchSecti
 
         SearchRelatedResourceLinkItem datasetVersion = createSearchDatasetVersionItem(QueryDS.RELATED_DATASET_VERSION, getConstants().queryDataset());
 
-        SelectItem status = new SelectItem(QueryDS.STATUS, getConstants().queryStatus());
-        status.setValueMap(CommonUtils.getQueryStatusHashMap());
+        I18nSelectItem status = new I18nSelectItem(QueryDS.STATUS, getConstants().queryStatus(), QueryStatusEnum.values(), CommonUtils.QUERY_STATUS_ENUM_PREFIX, false);
+        status.setAllowEmptyValue(true);
 
-        SelectItem type = new SelectItem(QueryDS.TYPE, getConstants().queryType());
-        type.setValueMap(CommonUtils.getQueryTypeHashMap());
+        I18nSelectItem type = new I18nSelectItem(QueryDS.TYPE, getConstants().queryType(), QueryTypeEnum.values(), CommonUtils.QUERY_TYPE_ENUM_PREFIX, false);
+        type.setAllowEmptyValue(true);
         CustomDateItem newNessUntilDate = new CustomDateItem(SiemacMetadataDS.NEWNESS_UNTIL_DATE, getConstants().siemacMetadataStatisticalResourceNewnessUntilDate());
         CustomDateItem newFeaturedUntilDate = new CustomDateItem(SiemacMetadataDS.FEATURED_UNTIL_DATE, getConstants().siemacMetadataStatisticalResourceFeaturedUntilDate());
 

@@ -15,7 +15,7 @@ import org.siemac.metamac.web.common.client.utils.DateUtils;
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.MainFormLayout;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomCheckboxItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.ViewTextItem;
 
 import com.google.gwt.core.client.Scheduler;
@@ -100,8 +100,9 @@ public class DatasourceMainFormLayout extends MainFormLayout {
         keepAllDataCheckBoxItem.setCanEdit(Boolean.TRUE);
         keepAllDataCheckBoxItem.setIcons(infoIcon);
 
-        RequiredSelectItem dataSourceTypeItem = new RequiredSelectItem(DatasetDS.DATA_SOURCE_TYPE, getConstants().datasetVersionDataSourceType());
-        dataSourceTypeItem.setValueMap(CommonUtils.getDataSourceTypeHashMap());
+        I18nSelectItem dataSourceTypeItem = new I18nSelectItem(DatasetDS.DATA_SOURCE_TYPE, getConstants().datasetVersionDataSourceType(), DataSourceTypeEnum.values(),
+                CommonUtils.DATA_SOURCE_TYPE_ENUM_PREFIX);
+        dataSourceTypeItem.setRequired(true);
 
         ViewTextItem dateLastTimeDataImportItem = new ViewTextItem(DatasetDS.DATE_LAST_TIME_DATA_IMPORT, getConstants().dateLastTimeDataImport());
 

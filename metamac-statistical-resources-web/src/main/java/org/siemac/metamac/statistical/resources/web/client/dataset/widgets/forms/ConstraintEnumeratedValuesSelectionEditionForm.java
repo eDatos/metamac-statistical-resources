@@ -21,6 +21,7 @@ import org.siemac.metamac.statistical.resources.web.client.enums.DatasetConstrai
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectAndActionItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 
 import com.smartgwt.client.types.Alignment;
 import com.smartgwt.client.widgets.form.fields.events.ChangedEvent;
@@ -40,9 +41,9 @@ public class ConstraintEnumeratedValuesSelectionEditionForm extends ConstraintEn
 
         createCustomSelectAndActionItem();
 
-        inclusionTypeField = new CustomSelectItem(DimensionConstraintsDS.INCLUSION_TYPE, getConstants().datasetConstraintInclusionType());
+        inclusionTypeField = new I18nSelectItem(DimensionConstraintsDS.INCLUSION_TYPE, getConstants().datasetConstraintInclusionType(), DatasetConstraintInclusionTypeEnum.values(),
+                CommonUtils.CONSTRAINT_INCLUSION_TYPE_ENUM_PREFIX);
         inclusionTypeField.setRequired(true);
-        inclusionTypeField.setValueMap(CommonUtils.getConstraintInclusionTypeHashMap());
         inclusionTypeField.setAlign(Alignment.LEFT);
         inclusionTypeField.setWidth(100);
 
