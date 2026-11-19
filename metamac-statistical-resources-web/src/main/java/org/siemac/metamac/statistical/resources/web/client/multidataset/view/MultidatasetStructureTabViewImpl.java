@@ -40,6 +40,7 @@ public class MultidatasetStructureTabViewImpl extends ViewWithUiHandlers<Multida
         // Tree
 
         VLayout treePanel = new VLayout();
+        treePanel.setWidth("*");
         treePanel.addMember(multidatasetStructureTreeGrid);
         subPanel.addMember(treePanel);
 
@@ -52,6 +53,7 @@ public class MultidatasetStructureTabViewImpl extends ViewWithUiHandlers<Multida
 
     private void createMultidatasetStructureElementPanel() {
         multidatasetStructureCubePanel = new MultidatasetStructureCubePanel();
+        multidatasetStructureCubePanel.setWidth("40%");
         multidatasetStructureCubePanel.setVisible(false);
     }
 

@@ -14,6 +14,7 @@ import org.siemac.metamac.statistical.resources.web.client.publication.model.ds.
 import org.siemac.metamac.statistical.resources.web.client.publication.utils.PublicationClientSecurityUtils;
 import org.siemac.metamac.statistical.resources.web.client.publication.view.handlers.PublicationStructureTabUiHandlers;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
+import org.siemac.metamac.statistical.resources.web.client.utils.TitleLabelUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.windows.search.SearchSingleStatisticalRelatedResourcePaginatedWindow;
 import org.siemac.metamac.statistical.resources.web.shared.criteria.StatisticalResourceWebCriteria;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetsResult;
@@ -65,6 +66,7 @@ public class PublicationStructureElementPanel extends VLayout {
     private PublicationStructureTabUiHandlers                     uiHandlers;
 
     public PublicationStructureElementPanel() {
+        setStyleName("structureElementPanel");
 
         mainFormLayout = new InternationalMainFormLayout();
         bindMainFormLayoutEvents();
@@ -331,7 +333,7 @@ public class PublicationStructureElementPanel extends VLayout {
     public void setElement(NameableStatisticalResourceDto element) {
         this.element = element;
 
-        mainFormLayout.setTitleLabelContents(InternationalStringUtils.getLocalisedString(element.getTitle()));
+        TitleLabelUtils.setTitleLabelContentsWithEllipsis(mainFormLayout, InternationalStringUtils.getLocalisedString(element.getTitle()));
         mainFormLayout.setViewMode();
 
         setElementViewMode(element);

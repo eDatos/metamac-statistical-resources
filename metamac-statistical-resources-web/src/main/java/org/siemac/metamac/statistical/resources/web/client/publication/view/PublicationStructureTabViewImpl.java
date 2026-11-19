@@ -57,6 +57,7 @@ public class PublicationStructureTabViewImpl extends ViewWithUiHandlers<Publicat
         // Tree
 
         VLayout treePanel = new VLayout();
+        treePanel.setWidth("*");
         ToolStrip toolStrip = new ToolStrip();
         importPublicationVersionStructureButton = createImportPublicationVersionStructureButton();
         toolStrip.addButton(importPublicationVersionStructureButton);
@@ -90,6 +91,7 @@ public class PublicationStructureTabViewImpl extends ViewWithUiHandlers<Publicat
 
     private void createPublicationStructureElementPanel() {
         publicationStructureElementPanel = new PublicationStructureElementPanel();
+        publicationStructureElementPanel.setWidth("40%");
         publicationStructureElementPanel.setVisible(false);
     }
 
