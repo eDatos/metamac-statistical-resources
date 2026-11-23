@@ -13,6 +13,7 @@ import org.siemac.metamac.statistical.resources.web.client.multidataset.utils.Mu
 import org.siemac.metamac.statistical.resources.web.client.multidataset.view.handlers.MultidatasetStructureTabUiHandlers;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.resources.web.client.utils.SemanticIdentifiersUtils;
+import org.siemac.metamac.statistical.resources.web.client.utils.TitleLabelUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.windows.search.SearchSingleStatisticalRelatedResourcePaginatedWindow;
 import org.siemac.metamac.statistical.resources.web.shared.criteria.StatisticalResourceWebCriteria;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetsResult;
@@ -22,7 +23,7 @@ import org.siemac.metamac.web.common.client.widgets.actions.search.SearchPaginat
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.InternationalMainFormLayout;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomLinkItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.RequiredTextItem;
@@ -57,6 +58,7 @@ public class MultidatasetStructureCubePanel extends VLayout {
     private MultidatasetStructureTabUiHandlers                    uiHandlers;
 
     public MultidatasetStructureCubePanel() {
+        setStyleName("structureElementPanel");
 
         mainFormLayout = new InternationalMainFormLayout();
         bindMainFormLayoutEvents();
@@ -164,8 +166,8 @@ public class MultidatasetStructureCubePanel extends VLayout {
 
         ViewTextItem urn = new ViewTextItem(MultidatasetCubeDS.URN, getConstants().multidatasetStructureCubeURN());
 
-        CustomSelectItem resourceTypeToLink = new CustomSelectItem(MultidatasetCubeDS.RESOURCE_TYPE_TO_LINK, getConstants().multidatasetStructureCubeResourceTypeToLink());
-        resourceTypeToLink.setValueMap(CommonUtils.getStatisticalResourceTypeThatCanBeAddIntoACubeInMultidatasetHashMap());
+        I18nSelectItem resourceTypeToLink = new I18nSelectItem(MultidatasetCubeDS.RESOURCE_TYPE_TO_LINK, getConstants().multidatasetStructureCubeResourceTypeToLink(),
+                CommonUtils.RESOURCE_TYPES_ALLOWED_IN_MULTIDATASET_CUBE, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
         resourceTypeToLink.setRequired(true);
         resourceTypeToLink.addChangedHandler(new ChangedHandler() {
 
@@ -228,7 +230,7 @@ public class MultidatasetStructureCubePanel extends VLayout {
     public void setCube(MultidatasetCubeDto cube) {
         this.cube = cube;
 
-        mainFormLayout.setTitleLabelContents(cube.getIdentifier());
+        TitleLabelUtils.setTitleLabelContentsWithEllipsis(mainFormLayout, cube.getIdentifier());
         mainFormLayout.setViewMode();
 
         setCubeViewMode(cube);

@@ -14,6 +14,7 @@ import org.siemac.metamac.statistical.resources.web.client.publication.model.ds.
 import org.siemac.metamac.statistical.resources.web.client.publication.utils.PublicationClientSecurityUtils;
 import org.siemac.metamac.statistical.resources.web.client.publication.view.handlers.PublicationStructureTabUiHandlers;
 import org.siemac.metamac.statistical.resources.web.client.utils.CommonUtils;
+import org.siemac.metamac.statistical.resources.web.client.utils.TitleLabelUtils;
 import org.siemac.metamac.statistical.resources.web.client.widgets.windows.search.SearchSingleStatisticalRelatedResourcePaginatedWindow;
 import org.siemac.metamac.statistical.resources.web.shared.criteria.StatisticalResourceWebCriteria;
 import org.siemac.metamac.statistical.resources.web.shared.dataset.GetDatasetsResult;
@@ -28,8 +29,8 @@ import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.InternationalMainFormLayout;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomCheckboxItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomLinkItem;
-import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomTextItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.SearchCustomLinkItem;
@@ -65,6 +66,7 @@ public class PublicationStructureElementPanel extends VLayout {
     private PublicationStructureTabUiHandlers                     uiHandlers;
 
     public PublicationStructureElementPanel() {
+        setStyleName("structureElementPanel");
 
         mainFormLayout = new InternationalMainFormLayout();
         bindMainFormLayoutEvents();
@@ -214,8 +216,8 @@ public class PublicationStructureElementPanel extends VLayout {
             }
         });
 
-        CustomSelectItem resourceTypeToLink = new CustomSelectItem(ElementLevelDS.RESOURCE_TYPE_TO_LINK, getConstants().publicationStructureElementResourceTypeToLink());
-        resourceTypeToLink.setValueMap(CommonUtils.getStatisticalResourceTypeThatCanBeAddIntoACubeInPublicationHashMap());
+        I18nSelectItem resourceTypeToLink = new I18nSelectItem(ElementLevelDS.RESOURCE_TYPE_TO_LINK, getConstants().publicationStructureElementResourceTypeToLink(),
+                CommonUtils.RESOURCE_TYPES_ALLOWED_IN_PUBLICATION_CUBE, CommonUtils.STATISTICAL_RESOURCE_TYPE_ENUM_PREFIX);
         resourceTypeToLink.setRequired(true);
         resourceTypeToLink.addChangedHandler(new ChangedHandler() {
 
@@ -331,7 +333,7 @@ public class PublicationStructureElementPanel extends VLayout {
     public void setElement(NameableStatisticalResourceDto element) {
         this.element = element;
 
-        mainFormLayout.setTitleLabelContents(InternationalStringUtils.getLocalisedString(element.getTitle()));
+        TitleLabelUtils.setTitleLabelContentsWithEllipsis(mainFormLayout, InternationalStringUtils.getLocalisedString(element.getTitle()));
         mainFormLayout.setViewMode();
 
         setElementViewMode(element);
