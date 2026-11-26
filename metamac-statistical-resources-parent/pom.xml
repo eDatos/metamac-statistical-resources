@@ -12,7 +12,7 @@
 
 	<groupId>org.siemac.metamac.metamac-statistical-resources</groupId>
 	<artifactId>metamac-statistical-resources-parent</artifactId>
-	<version>11.11.1-SNAPSHOT</version>
+	<version>11.12.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>METAMAC :: STATISTICAL RESOURCES :: PARENT</name>
 	<description>METAMAC :: STATISTICAL RESOURCES :: PARENT</description>
@@ -42,7 +42,7 @@
 		<metamac-statistical-operations-rest-internal-api.version>4.2.1</metamac-statistical-operations-rest-internal-api.version>
 		<metamac-statistical-operations-rest-external-api.version>5.2.1</metamac-statistical-operations-rest-external-api.version>
 		<metamac-sdmx-data-rest-external-api.version>2.0.0</metamac-sdmx-data-rest-external-api.version>
-		<metamac-web-common.version>5.20.3-SNAPSHOT</metamac-web-common.version>
+		<metamac-web-common.version>5.21.0</metamac-web-common.version>
 		<metamac-notifications-rest-internal-api.version>3.10.1</metamac-notifications-rest-internal-api.version>
     	<metamac-srm-kafka.version>7.0.0</metamac-srm-kafka.version>
     	<metamac-statistical-operations-kafka.version>5.1.2</metamac-statistical-operations-kafka.version>
@@ -55,7 +55,7 @@
         <!-- EDATOS DATASET REPOSITORY -->
         <edatos-dataset-repository.version>3.7.0</edatos-dataset-repository.version>
         
-		<statistic-parser.version>2.1.1-SNAPSHOT</statistic-parser.version>
+		<statistic-parser.version>2.1.1</statistic-parser.version>
 		<statistic-sdmx-srm-rest-external-api.version>4.10.0</statistic-sdmx-srm-rest-external-api.version>
 
 		<!-- WEB -->
