@@ -34,6 +34,8 @@ import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.DataStr
 import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.Key;
 import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.RegionReference;
 import org.siemac.metamac.rest.structural_resources_internal.v1_0.domain.ResourceInternal;
+import org.siemac.metamac.srm.core.stream.message.AccessTypeEnumAvro;
+import org.siemac.metamac.srm.core.stream.message.CodelistAvro;
 import org.siemac.metamac.srm.core.stream.message.DataStructureDefinitionAvro;
 import org.siemac.metamac.sso.utils.SecurityUtils;
 import org.siemac.metamac.statistical.operations.core.stream.messages.OperationAvro;
@@ -2804,9 +2806,13 @@ public class StatisticalResourcesServiceFacadeImpl extends StatisticalResourcesS
 
     @Override
     public void processSrmResourcesKafkaMessage(ServiceContext ctx, SpecificRecordBase message) throws MetamacException {
+        if (message instanceof CodelistAvro && AccessTypeEnumAvro.RESTRICTED.equals(((CodelistAvro) message).getAccessType())) {
+            logger.info("Discarding restricted codelist kafka message. Urn: {}", ((CodelistAvro) message).getUrn());
+            return;
+        }
         es.gobcan.istac.edatos.dataset.repository.dto.ExternalItemDto externalItemDto = kafkaMapper.kafkaMessageToRepositoryExternalItemDto(ctx, message);
         try {
-            datasetRepositoriesServiceFacade.processSrmResources(kafkaMapper.kafkaMessageToRepositoryExternalItemDto(ctx, message));
+            datasetRepositoriesServiceFacade.processSrmResources(externalItemDto);
         } catch (ApplicationException e) {
             throw new MetamacException(e, ServiceExceptionType.CREATE_OR_UPDATE_SRM_RESOURCE, externalItemDto.getUrn());
         }
